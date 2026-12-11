@@ -210,23 +210,26 @@ const LEVIERS = [
 ];
 
 /* ---------- Thèmes et contraintes du tirage au sort (thème en fin de S2 depuis le 11/12/2026, contraintes en S4 à S6) ---------- */
+/* 11/12/2026 : 4 thèmes revus (sécurité, groupes de 3 à 5, exclusion) et, pour chacun, des pistes pour démarrer :
+   v = 3 verbes d'action, p = porters du répertoire qui le servent, deb / fin = image de début et de fin.
+   Ce sont des pistes, pas des obligations : garder au moins un verbe, inventer sa propre image de fin. */
 const THEMES = [
- {t:"La chute", arg:"Tomber, être rattrapé, recommencer.", lev:"danger"},
- {t:"Le vertige", arg:"Tout bascule, rien n’est stable.", lev:"danger"},
- {t:"Les automates", arg:"Une machine parfaite qui se dérègle.", lev:"rire"},
- {t:"La tempête", arg:"Une force emporte le groupe.", lev:"spectaculaire"},
- {t:"Le rendez-vous", arg:"Deux personnes se cherchent, se trouvent, se perdent.", lev:"emotion"},
- {t:"Le clan", arg:"Un groupe soudé, un exclu qui veut entrer.", lev:"emotion"},
- {t:"L’effet domino", arg:"Un geste en entraîne un autre, jusqu’à la catastrophe.", lev:"spectaculaire"},
- {t:"Le défi", arg:"Deux camps qui se provoquent et se répondent.", lev:"spectaculaire"},
- {t:"Le monde à l’envers", arg:"Les forts sont portés, les petits portent.", lev:"rire"},
- {t:"Fragile", arg:"Quelqu’un qu’on déplace avec précaution.", lev:"emotion"},
- {t:"Apesanteur", arg:"Le poids disparaît, on flotte.", lev:"spectaculaire"},
- {t:"L’heure de pointe", arg:"La foule, le métro, chacun pour soi.", lev:"rire"},
- {t:"Le funambule", arg:"Avancer sur un fil, ne pas tomber.", lev:"danger"},
- {t:"Les marionnettes", arg:"Quelqu’un tire les ficelles… jusqu’à ce qu’elles cassent.", lev:"rire"},
- {t:"Retenir", arg:"Empêcher quelqu’un de partir.", lev:"emotion"},
- {t:"La révolte", arg:"Un groupe soumis qui se soulève.", lev:"spectaculaire"}
+ {t:"La chute", arg:"Tomber, être rattrapé, recommencer.", lev:"danger", v:["tomber","rattraper","se relever"], p:["P4","P10"], deb:"Un seul debout au centre, les autres accroupis autour.", fin:"Tout le groupe tombe ensemble, au ralenti."},
+ {t:"Tout tourne", arg:"Le groupe perd ses repères, puis retrouve un centre.", lev:"danger", v:["tourner","chanceler","se stabiliser"], p:["P1","P10"], deb:"Chacun tourne seul, le regard perdu.", fin:"Tous serrés autour d’un centre, immobiles."},
+ {t:"Les automates", arg:"Une machine parfaite qui se dérègle.", lev:"rire", v:["se mécaniser","se bloquer","se dérégler"], p:["P2","P19"], deb:"En ligne, figés comme des pantins.", fin:"Un automate retombe, les autres le remontent."},
+ {t:"La tempête", arg:"Une force emporte le groupe.", lev:"spectaculaire", v:["être emporté","résister","s’accrocher"], p:["P1","P12"], deb:"Debout, serrés, immobiles.", fin:"Un seul debout, les autres au sol."},
+ {t:"Les retrouvailles", arg:"Deux camps se cherchent, se trouvent, se perdent.", lev:"emotion", v:["chercher","s’élancer","se séparer"], p:["P6","P20"], deb:"Deux camps dos à dos, aux deux bouts de la scène.", fin:"Deux élèves se tendent la main sans se toucher."},
+ {t:"La place libre", arg:"Un groupe soudé, un nouveau qui cherche sa place : chacun joue le nouveau à tour de rôle.", lev:"emotion", v:["entourer","repousser","accueillir"], p:["P9","P11"], deb:"Le groupe serré, un élève à l’écart.", fin:"Le groupe porte celui qui était seul."},
+ {t:"L’effet domino", arg:"Un geste en entraîne un autre, jusqu’à la catastrophe.", lev:"spectaculaire", v:["pousser","basculer","enchaîner"], p:["P4","P12"], deb:"En ligne, tous immobiles.", fin:"Le dernier rattrape le premier."},
+ {t:"Le défi", arg:"Deux camps qui se provoquent et se répondent.", lev:"spectaculaire", v:["provoquer","imiter","surpasser"], p:["P13","P18"], deb:"Deux camps face à face.", fin:"Les deux camps finissent à l’unisson."},
+ {t:"Les rôles s’inversent", arg:"Celui qui portait se retrouve porté ; celui qu’on ignorait mène le groupe.", lev:"rire", v:["porter","céder","échanger"], p:["P7","P19"], deb:"Un chef porté par le groupe.", fin:"Le chef porte à son tour, les autres le suivent."},
+ {t:"Fragile", arg:"Quelqu’un qu’on déplace avec précaution.", lev:"emotion", v:["déplacer","protéger","poser"], p:["P11","P21"], deb:"Un élève immobile au sol, les autres autour.", fin:"Il est posé debout et fait seul un pas."},
+ {t:"Apesanteur", arg:"Le poids disparaît, on flotte.", lev:"spectaculaire", v:["flotter","s’envoler","se poser"], p:["P9","P14"], deb:"Tous au sol, gestes très lents.", fin:"Un élève porté, suspendu, immobile."},
+ {t:"L’heure de pointe", arg:"La foule, le métro, chacun pour soi.", lev:"rire", v:["se presser","se bousculer","s’ignorer"], p:["P22","P5"], deb:"Chacun traverse vite, sans regarder les autres.", fin:"Tout le monde s’arrête en même temps."},
+ {t:"Sur le fil", arg:"Le groupe avance sur une ligne et rattrape celui qui perd l’équilibre.", lev:"danger", v:["avancer","vaciller","rattraper"], p:["P3","P4"], deb:"En file sur une ligne, bras écartés.", fin:"Le groupe arrive au bout, emporté par l’élan."},
+ {t:"Les marionnettes", arg:"Quelqu’un tire les ficelles… jusqu’à ce qu’elles cassent.", lev:"rire", v:["manipuler","pendre","se libérer"], p:["P2","P8"], deb:"Un manipulateur, les autres pendus, inertes.", fin:"Les ficelles cassent : chacun s’effondre, puis se redresse seul."},
+ {t:"Retenir", arg:"Empêcher quelqu’un de partir.", lev:"emotion", v:["retenir","tirer","lâcher"], p:["P1","P6"], deb:"Un élève part, les autres le tiennent.", fin:"Il est parti ; les autres restent tendus vers lui."},
+ {t:"La révolte", arg:"Un groupe soumis qui se soulève.", lev:"spectaculaire", v:["plier","se redresser","se soulever"], p:["P9","P11"], deb:"Tous courbés, en rang.", fin:"Le groupe debout porte un élève en triomphe, à hauteur de taille."}
 ];
 const CONTRAINTES = {
   procede:{nom:"Procédé imposé", s:"S4", l:["Unisson","Miroir","Cascade","Canon","Question-réponse (riposte)","Accumulation","Lâcher-rattraper","Contrepoint","Contagion","Répétition (3 fois, la 3e change)","Arrêt sur image","Inversion","Permutation"]},

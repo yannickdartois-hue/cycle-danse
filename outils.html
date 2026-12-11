@@ -335,15 +335,20 @@ function tirer(cl, g, k){
   if(k === "levier" && cl[g].theme != null && !cl[g].levFixe){ const id = THEMES[cl[g].theme].lev, i = ["emotion","rire","spectaculaire","danger"].indexOf(id); if(i >= 0){ cl[g][k] = i; cl[g].levFixe = 1; } }
 }
 let dernier = null;
+/* 11/12/2026 : pistes pour démarrer (verbes, porters, images de début et de fin) — des pistes, pas des obligations */
+function pistesHTML(i, court){ const T = THEMES[i]; if(!T || !T.v) return "";
+  const por = (T.p || []).map(id => { const P = porterById(id); return P ? `${id} ${esc(P.nom)}` : id; }).join(", ");
+  return court ? `<br><span class="small"><b>Pistes :</b> ${T.v.map(esc).join(", ")} · ${por}</span>`
+    : `<div class="small" style="margin-top:4px"><b>Verbes :</b> ${T.v.map(esc).join(", ")} · <b>Porters :</b> ${por}<br><b>Début :</b> ${esc(T.deb)} · <b>Fin :</b> ${esc(T.fin)}<br><i>Des pistes : gardez au moins un verbe, inventez votre image de fin.</i></div>`; }
 function valeur(k, i){ if(i == null) return ""; return k === "theme" ? THEMES[i].t : CONTRAINTES[k].l[i]; }
 VIEWS.tirage = () => {
   const s = tirState(), cl = s.classes[s.cur] || (s.classes[s.cur] = {});
   const G = Array.from({length: s.nb}, (_, i) => "G" + (i + 1));
-  const big = dernier && cl[dernier] ? `<div class="tir-big">${ETAPES.filter(e => cl[dernier][e[0]] != null).map(e => `<div><small>${dernier}${cl[dernier].nom ? " · " + esc(cl[dernier].nom) : ""} · ${e[1]}</small><b>${esc(valeur(e[0], cl[dernier][e[0]]))}</b>${e[0] === "theme" ? `<i>${esc(THEMES[cl[dernier].theme].arg)}</i>` : ""}</div>`).join("")}</div>` : "";
+  const big = dernier && cl[dernier] ? `<div class="tir-big">${ETAPES.filter(e => cl[dernier][e[0]] != null).map(e => `<div><small>${dernier}${cl[dernier].nom ? " · " + esc(cl[dernier].nom) : ""} · ${e[1]}</small><b>${esc(valeur(e[0], cl[dernier][e[0]]))}</b>${e[0] === "theme" ? `<i>${esc(THEMES[cl[dernier].theme].arg)}</i>${pistesHTML(cl[dernier].theme)}` : ""}</div>`).join("")}</div>` : "";
   const ligne = g => { const x = cl[g] || {};
     return `<tr><th><input aria-label="Nom du groupe ${g}" data-gnom="${g}" value="${esc(x.nom || "")}" placeholder="${g}" style="width:110px"></th>${ETAPES.map(e => x[e[0]] == null
       ? `<td class="vide"><button class="btn mini ghost" type="button" data-tire="${g}|${e[0]}">Tirer</button></td>`
-      : `<td>${esc(valeur(e[0], x[e[0]]))}${e[0] === "theme" ? `<br><span class="small muted">${esc(THEMES[x.theme].arg)} (focale suggérée : ${esc(LEVIERS.find(l => l.id === THEMES[x.theme].lev).nom)})</span>` : ""} <button class="rel noprint" type="button" title="Joker : relancer (une fois par groupe)" data-joker="${g}|${e[0]}" ${x.joker ? "disabled" : ""}>↻</button></td>`).join("")}<td>${x.joker ? "utilisé" : "disponible"}</td></tr>`; };
+      : `<td>${esc(valeur(e[0], x[e[0]]))}${e[0] === "theme" ? `<br><span class="small muted">${esc(THEMES[x.theme].arg)} (focale suggérée : ${esc(LEVIERS.find(l => l.id === THEMES[x.theme].lev).nom)})</span>${pistesHTML(x.theme, true)}` : ""} <button class="rel noprint" type="button" title="Joker : relancer (une fois par groupe)" data-joker="${g}|${e[0]}" ${x.joker ? "disabled" : ""}>↻</button></td>`).join("")}<td>${x.joker ? "utilisé" : "disponible"}</td></tr>`; };
   return `<h2>Tirage au sort</h2>
   <p>Fin de S2 : thème (les groupes y réfléchissent jusqu’à la S3 et choisissent les porters qui le racontent). S4 : procédé imposé tiré au sort, et focale dominante, celle qui sert le thème (↻ pour en changer). S5 : contrainte d’espace et porter imposé. S6 : contrainte de temps. Deux groupes d’une même classe n’ont pas le même thème tant que la liste le permet. Un joker par groupe pour tout le cycle (↻). Les tirages restent sur cet appareil.</p>
   <div class="form noprint"><label>Classe <select id="tir-cl">${Object.keys(s.classes).map(c => `<option ${c === s.cur ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
@@ -356,7 +361,7 @@ VIEWS.tirage = () => {
 function contratHTML(g, x, cl){
   const v = k => x && x[k] != null ? esc(valeur(k, x[k])) : "……………………………";
   return `<div class="pg"><h2>Contrat de composition · ${g}${x && x.nom ? " · " + esc(x.nom) : ""}</h2><p class="small">Classe : ${esc(cl)} · Cycle danse CA3 Seconde</p>
-  <table class="tab"><tr><th>Thème (S2)</th><td>${v("theme")}${x && x.theme != null ? ` — ${esc(THEMES[x.theme].arg)}` : ""}</td></tr><tr><th>Procédé imposé (S4)</th><td>${v("procede")}</td></tr><tr><th>Focale dominante (S4)</th><td>${v("levier")}</td></tr><tr><th>Contrainte d’espace (S5)</th><td>${v("espace")}</td></tr><tr><th>Porter imposé (S5)</th><td>${v("porter")}</td></tr><tr><th>Contrainte de temps (S6)</th><td>${v("temps")}</td></tr></table>
+  <table class="tab"><tr><th>Thème (S2)</th><td>${v("theme")}${x && x.theme != null ? ` — ${esc(THEMES[x.theme].arg)}${pistesHTML(x.theme)}` : ""}</td></tr><tr><th>Procédé imposé (S4)</th><td>${v("procede")}</td></tr><tr><th>Focale dominante (S4)</th><td>${v("levier")}</td></tr><tr><th>Contrainte d’espace (S5)</th><td>${v("espace")}</td></tr><tr><th>Porter imposé (S5)</th><td>${v("porter")}</td></tr><tr><th>Contrainte de temps (S6)</th><td>${v("temps")}</td></tr></table>
   ${projetCorps()}</div>`;
 }
 function projetCorps(){
