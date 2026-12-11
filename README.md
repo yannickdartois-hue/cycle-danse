@@ -1,6 +1,6 @@
 # Cycle Danse · CA3 · Seconde · Lycée Georges Pompidou
 
-Cycle de danse de 8 séances de 75 min, sur tatamis, groupes affinitaires de 3 à 5, 33 à 35 élèves. Entrée par les porters et les figures dynamiques d'acrosport (à deux, puis à 3 ou 4) pour arriver aux procédés de composition. Tirage au sort d'un thème et de contraintes à partir de S4. Évaluation en S7 et S8.
+Cycle de danse de 8 séances de 75 min, sur tatamis, groupes affinitaires de 3 à 5, 33 à 35 élèves. Entrée par les porters et les figures dynamiques d'acrosport (à deux, puis à 3 ou 4) pour arriver aux procédés de composition. Tirage au sort du thème en fin de S2, puis de contraintes en S4 à S6. Évaluation en S7 et S8.
 
 ## Contenu du dépôt
 | Fichier | Rôle |

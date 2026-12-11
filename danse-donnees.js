@@ -209,7 +209,7 @@ const LEVIERS = [
   porters:["P4","P10","P13"], piege:"Le danger est une illusion : ce qui paraît risqué doit être facile et réussi à 100 % à l’entraînement."}
 ];
 
-/* ---------- Thèmes et contraintes du tirage au sort (à partir de S4) ---------- */
+/* ---------- Thèmes et contraintes du tirage au sort (thème en fin de S2 depuis le 11/12/2026, contraintes en S4 à S6) ---------- */
 const THEMES = [
  {t:"La chute", arg:"Tomber, être rattrapé, recommencer.", lev:"danger"},
  {t:"Le vertige", arg:"Tout bascule, rien n’est stable.", lev:"danger"},
@@ -292,11 +292,11 @@ const SEANCES = [
    moins:"Les juges notent seulement les 5 s.", plus:"Les juges disent aussi horizontal, vertical ou oblique.", schema:"scene:cotes4"}
  ]},
 /* ============ S2 ============ (fusion avec la séance 2 de Yannick) */
-{id:"S2", titre:"À trois : porter, unisson et cascade", passage:"ensemble", tirage:"",
+{id:"S2", titre:"À trois : porter, unisson et cascade", passage:"ensemble", tirage:"S2",
  obj:"Construire un porter à 3 et des liaisons dynamiques (roue, saute-mouton, roulades), puis préparer par groupe un spectacle qui entre et sort du tatami avec des déplacements à l’unisson et en cascade.",
  porters:["P9","P10","P11","P18"], procedes:["unisson","cascade"],
  tl:[["Installation, sécurité",3,"inst"],["Échauffement",10,"ech"],["Exercice 1",13,"ex"],["Exercice 2",14,"ex"],["Situation finale",20,"sf"],["Mini-spectacle, bilan",15,"bil"]],
- prepare:["Composer (grille du lycée) : relation aux autres, au moins 1 cascade et 1 unisson, adaptés au rythme musical.","Composer : un début et une fin à l’extérieur du tatami, la première trace d’un schéma de la prestation.","Interpréter : qualité de l’unisson, maîtrise des roues et roulades, sécurité du porter à 3.","AFL3 · Juges : duos notés sur 3, unisson validé, roues ou roulades validées.","AFL2 · Deuxième passage protégé : un côté du tatami danse à la fois."],
+ prepare:["Composer (grille du lycée) : relation aux autres, au moins 1 cascade et 1 unisson, adaptés au rythme musical.","Composer : un début et une fin à l’extérieur du tatami, la première trace d’un schéma de la prestation.","Interpréter : qualité de l’unisson, maîtrise des roues et roulades, sécurité du porter à 3.","AFL3 · Juges : duos notés sur 3, unisson validé, roues ou roulades validées.","AFL2 · Deuxième passage protégé : un côté du tatami danse à la fois.","Composer · En fin de séance, le thème est tiré au sort : les groupes y réfléchissent jusqu’à la S3 (titre, argument, deux porters qui le racontent)."],
  install:"Mêmes groupes, côtés du tatami comme en S1. Nouvelle règle : on ne « monte » plus une figure, on y entre en mouvement et on en sort en mouvement (4 temps : contact, transfert du poids, poussée, freinage). Au-dessus de la taille, un pareur, les mains prêtes avant le départ.",
  bilan:"Un unisson raté se voit plus qu’un solo raté : on compte à voix haute au début, puis on s’écoute. Une liaison dynamique (roue, roulade) relie deux figures sans temps mort.",
  videos:[["Vidéo 1 choisie par le professeur","https://www.youtube.com/watch?v=K7iq9PtHYtA"],["Vidéo 2 choisie par le professeur","https://youtu.be/wP4uIuHUats"]],
@@ -327,18 +327,18 @@ const SEANCES = [
    moins:"Un seul duo, une seule liaison dynamique.", plus:"Un procédé en plus : répétition, accumulation, inversion ou permutation.", schema:"frise:spectacle2"},
   {titre:"Mini-spectacle et juges", duree:15, cat:"Présentation et bilan", dispo:"La classe sur les 4 côtés du tatami. Les groupes d’un côté passent ensemble ; le côté en face juge, les deux autres regardent. Puis on tourne.",
    roles:"Danseurs : les groupes d’un côté. Juges : le côté en face, chacun chargé d’une tâche (noter les duos sur 3 : 5 s, immobile, démontage maîtrisé ; valider la qualité de l’unisson ; valider la qualité des roues ou des roulades). Spectateurs : les deux autres côtés, silencieux, commentent après.",
-   deroul:["4 passages, un par côté (environ 2 min chacun avec le placement : 8 min).","Les juges donnent leurs résultats et un spectateur dit ce qu’il a retenu (4 min).","Bilan (3 min) : qu’est-ce qui rend un unisson lisible ? Où place-t-on la cascade pour qu’on la voie ?"],
+   deroul:["4 passages, un par côté (environ 2 min chacun avec le placement : 8 min).","Les juges donnent leurs résultats et un spectateur dit ce qu’il a retenu (4 min).","Bilan (2 min) : qu’est-ce qui rend un unisson lisible ? Où place-t-on la cascade pour qu’on la voie ?","Tirage du thème (1 min, onglet Tirage, « Tirer S2 pour tous ») : chaque groupe note son thème et son argument sur la fiche projet. Pour la S3 : un titre, et deux porters qui racontent ce thème."],
    crit:"Silence pendant le passage. Le juge note ce qu’il voit, sur la tâche qui lui est confiée.",
    reussite:"Les 4 côtés passent ; chaque groupe repart avec sa note des duos et un retour sur l’unisson et les liaisons.",
    moins:"Une seule tâche de juge : les duos.", plus:"Un juge de plus : la cascade.", schema:"scene:cotes4"}
  ]},
 /* ============ S3 ============ */
 {id:"S3", titre:"Cascade, canon et espace scénique", passage:"jumeles", tirage:"",
- obj:"Organiser les porters dans le temps (cascade, canon) et dans l’espace (orientation, trajets, niveaux) pour que le public lise la composition.",
+ obj:"Organiser les porters dans le temps (cascade, canon) et dans l’espace (orientation, trajets, niveaux) pour que le public lise la composition, en choisissant les porters qui racontent le thème tiré en S2.",
  porters:["P5","P8","P11","P12"], procedes:["cascade","canon","niveaux"],
  tl:TL_CREA,
- prepare:["AFL1 · Composer : espace scénique (avant-scène, diagonale, niveaux) et procédés cascade et canon.","AFL3 · Premier rôle de spectateur-lecteur avec une grille, en groupes jumelés.","AFL2 · Se montrer entre groupes, sans toute la classe."],
- install:"Chaque groupe est jumelé avec un autre (G1-G2, G3-G4, G5-G6, G7-G8). Dans chaque espace, le côté public est marqué par un plot. Distribuer une grille de spectateur par groupe.",
+ prepare:["AFL1 · Composer : espace scénique (avant-scène, diagonale, niveaux) et procédés cascade et canon.","AFL3 · Premier rôle de spectateur-lecteur avec une grille, en groupes jumelés.","AFL2 · Se montrer entre groupes, sans toute la classe.","AFL1 · Composer : le thème tiré en S2 guide le choix des porters (« ce porter, qu’est-ce qu’il raconte ? »)."],
+ install:"Chaque groupe est jumelé avec un autre (G1-G2, G3-G4, G5-G6, G7-G8). Dans chaque espace, le côté public est marqué par un plot. Distribuer une grille de spectateur par groupe. Chaque groupe a sa fiche projet avec le thème tiré en S2.",
  bilan:"L’avant-scène est l’endroit le plus fort, le fond le plus faible ; la diagonale donne de la profondeur.",
  fiches:[
   {titre:"La cascade de réveil", duree:10, cat:"Échauffement", dispo:"Par groupe, en ligne face au côté public.",
@@ -373,11 +373,11 @@ const SEANCES = [
    moins:"Grille à cocher seulement.", plus:"Le jumeau propose un changement d’espace.", schema:"scene:jumeles"}
  ]},
 /* ============ S4 ============ */
-{id:"S4", titre:"Les focales du spectateur et le tirage du thème", passage:"jumeles", tirage:"S4",
- obj:"Faire varier l’effet produit sur le spectateur (émotion, rire, spectaculaire, danger) avec les mêmes porters, puis tirer au sort un thème et ses contraintes pour commencer la chorégraphie.",
+{id:"S4", titre:"Les focales du spectateur au service du thème", passage:"jumeles", tirage:"S4",
+ obj:"Faire varier l’effet produit sur le spectateur (émotion, rire, spectaculaire, danger) avec les mêmes porters, puis choisir la focale qui sert le thème du groupe et tirer le procédé imposé.",
  porters:["P4","P6","P10","P13"], procedes:["lacher"],
  tl:TL_CREA,
- prepare:["AFL1 · Composer : un propos (le thème) et un effet choisi (la focale).","AFL1 · Interpréter : intention, énergie, regard.","AFL2 · La fiche projet commence : titre, argument, focale.","AFL3 · Spectateur : dire l’effet ressenti et ce qui l’a produit."],
+ prepare:["AFL1 · Composer : un propos (le thème) et un effet choisi (la focale).","AFL1 · Interpréter : intention, énergie, regard.","AFL2 · La fiche projet s’enrichit : focale et procédé imposé (titre et argument écrits depuis la S2).","AFL3 · Spectateur : dire l’effet ressenti et ce qui l’a produit."],
  install:"Groupes jumelés comme en S3 (ou nouveaux jumeaux). Préparer l’onglet Tirage sur l’iPad et une fiche projet par groupe.",
  bilan:"Le rire est souvent la focale la plus difficile : il demande un timing aussi précis qu’un unisson.",
  fiches:[
@@ -638,7 +638,7 @@ const EVAL = {
  afl2:{titre:"Se préparer et s’engager pour s’exprimer devant un public", pts:4, deg:[["Subit",0.5,"Échauffement suivi sans le mener, fiche projet vide, passages évités."],["Exécute",1.5,"Participe aux passages, fiche projet partielle, conseils peu repris."],["Prépare",3,"Échauffement autonome complet, fiche projet tenue, conseils repris d’une séance à l’autre."],["Anticipe",4,"Mène l’échauffement, fait évoluer la chorégraphie à partir des retours, répète ce qui doit l’être."]]},
  afl3:{titre:"Choisir et assumer les rôles (spectateur-lecteur, pareur, chorégraphe)", pts:4, deg:[["Absent",0.5,"Jugement global (« c’était bien »), pareur distrait."],["Témoin",1.5,"Repère un élément (un porter, un moment), pare quand on le lui demande."],["Lecteur",3,"Nomme les procédés et la focale, pare sans qu’on le lui rappelle."],["Conseiller",4,"Donne un conseil précis qui fait progresser l’autre groupe ; chorégraphe force de proposition."]]},
  lien:[
-  ["Procédés chorégraphiques (verbes, procédés)","S2, S3 (cascade, canon), S4 à S6 (tirage), S5 (accumulation)"],
+  ["Procédés chorégraphiques (verbes, procédés)","S2, S3 (cascade, canon), S2 (thème) et S4 à S6 (tirage), S5 (accumulation)"],
   ["Espace (schéma, orientation)","S1 et S2 (côté public), S3 (scène et public), S5 (structure, schéma)"],
   ["Relation aux autres (cascade, unisson, rythme)","S1 et S2 (unisson, cascade), S3 (canon), S6 (musique)"],
   ["Engagement et présence","S4 (focales), S6 (présence, regard)"],
