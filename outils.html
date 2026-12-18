@@ -186,6 +186,7 @@ try{if(window.self!==window.top)document.documentElement.classList.add('outil')}
 <div id="printzone"></div>
 <div class="timer noprint" id="timer" hidden><span id="tm-lab"></span><b id="tm-t">00:00</b><button class="btn mini ghost" id="tm-close" type="button">Arrêter</button></div>
 <script src="danse-donnees.js"></script>
+<script src="creation.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -241,6 +242,7 @@ function seanceHTML(i, forPrint){
 
 /* ---------- Vues ---------- */
 const VIEWS = {};
+Object.assign(VIEWS, CREA_VIEWS); /* 18/12/2026 : cartes, paramètres, œuvres, miroir vidéo (creation.js) */
 let curSeance = Math.max(0, LS.get("danse2de_jour", 0));
 VIEWS.accueil = () => {
   const cards = SEANCES.map((S, i) => { const st = statut(i); const ex = S.fiches.filter(f => !/^(Échauffement|Bilan)/.test(f.cat)).map(f => esc(f.titre));
@@ -485,7 +487,7 @@ VIEWS.sources = () => `<h2>Repères et sources</h2>
   <table class="tab scroll"><tr><th>Document</th><th>Ce qu’on en a retenu</th></tr>${SOURCES.map(s => `<tr><td>${s[2] ? `<a href="${esc(s[2])}">${esc(s[0])}</a>` : esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table>
   <h3>Repères de spécialiste</h3><ul><li>Un porter de danse se juge sur sa liaison (entrée et sortie), pas sur sa hauteur. Le contact improvisation (point de contact qui roule, poids partagé) est la meilleure porte d’entrée pour des débutants.</li><li>En Seconde, viser 1 min 30 à 2 min : au-delà, la mémoire et la qualité baissent.</li><li>Le procédé imposé par tirage oblige à composer ; la focale choisie oblige à interpréter. Les deux ensemble évitent la « suite de figures ».</li><li>La musique se choisit tôt (S5 au plus tard) : changer de musique en S6 fait perdre une séance.</li></ul>`;
 
-const TABS = [["accueil","Accueil"],["seances","Séances"],["porters","Porters"],["figdyn","Figures dynamiques"],["procedes","Procédés"],["leviers","Focales"],["tirage","Tirage au sort"],["passages","Passages"],["echauff","Échauffements"],["securite","Sécurité"],["banque","Banque"],["diff","Différenciation"],["eval","Évaluation"],["notation","Notes"],["sources","Sources"]];
+const TABS = [["accueil","Accueil"],["seances","Séances"],["porters","Porters"],["figdyn","Figures dynamiques"],["procedes","Procédés"],["leviers","Focales"],["tirage","Tirage au sort"],["cartes","Cartes de création"],["parametres","Paramètres"],["oeuvres","Œuvres"],["miroir","Miroir vidéo"],["passages","Passages"],["echauff","Échauffements"],["securite","Sécurité"],["banque","Banque"],["diff","Différenciation"],["eval","Évaluation"],["notation","Notes"],["sources","Sources"]];
 const tabH = (location.hash.match(/^#tab-(\w+)/) || [])[1];
 let curTab = (tabH && TABS.some(t => t[0] === tabH)) ? tabH : LS.get("danse2de_tab", "accueil");
 function render(){
@@ -560,6 +562,7 @@ function printContent(kind){
   if(kind === "securite") return `<div class="pg"><h2>Sécurité des porters</h2>${secuHTML()}</div>`;
   if(kind === "evaluation") return `<div class="pg"><h2>Évaluation danse CA3 · Seconde · /20</h2>${evalHTML()}</div>`;
   if(kind === "banque") return `<section>${VIEWS.banque()}</section>`;
+  if(CREA_PRINT[kind]) return CREA_PRINT[kind]();
   if(kind === "tirages"){ const s = tirState(), cl = s.classes[s.cur] || {}; return Array.from({length: s.nb}, (_, i) => contratHTML("G" + (i + 1), cl["G" + (i + 1)], s.cur)).join(""); }
   return "";
 }

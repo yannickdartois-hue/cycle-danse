@@ -12,7 +12,8 @@
    Ne fait rien sans service worker ni sans réseau.
    Une appli qui a déjà son propre bandeau charge ce fichier avec
    data-bandeau="non" : il ne fait alors que les vérifications.
-   Il pose aussi le lien « Confidentialité » en bas de page (voir plus bas).
+   Il pose aussi le lien « Confidentialité » en bas de page (voir plus bas)
+   et invite à installer l'appli sur l'écran d'accueil (voir tout en bas, 12/12/2026).
    ===================================================================== */
 /* Bord du haut net sur iPad (21/11/2026).
    Depuis iPadOS 26, une appli ouverte depuis l'écran d'accueil reçoit un voile flou en haut de l'écran,
@@ -138,6 +139,75 @@
 })();
 
 /* ---------------------------------------------------------------------
+   Forcer la mise à jour (12/12/2026) — lien « 🔄 Forcer la mise à jour » en bas de page.
+   Cas réglé : un élève (Musculation, 11/12/2026) ne récupérait pas la nouvelle version :
+   appli de l'écran d'accueil sans « rafraîchir », Wi-Fi lent (on retombe sur la copie gardée).
+   Ce que fait le bouton, dans l'ordre :
+     1. vérifie que le serveur répond (sinon : rien n'est touché, l'appli reste utilisable hors ligne) ;
+     2. prévient l'appli (évènement « eps-avant-maj ») pour qu'elle enregistre ce qui est en cours ;
+     3. retélécharge la page et ses fichiers en ignorant les copies gardées ;
+     4. efface la copie hors ligne de CETTE appli seulement (caches « nomappli-vX.Y ») et son service worker ;
+     5. recharge la page. Les carnets et réglages (stockage local) ne sont JAMAIS effacés.
+   Utilisable aussi depuis une appli : EPSMaj.forcer().
+   --------------------------------------------------------------------- */
+(function(){
+  'use strict';
+  if(window.EPSMaj&&window.EPSMaj.forcer)return;
+  var enCours=false;
+  function message(txt,ok){
+    if(!document.body)return;
+    var e=document.getElementById('eps-maj-msg');
+    if(!e){e=document.createElement('div');e.id='eps-maj-msg';e.setAttribute('role','status');document.body.appendChild(e);}
+    e.style.cssText='position:fixed;left:12px;right:12px;bottom:max(24px,calc(env(safe-area-inset-bottom) + 24px));z-index:2147483001;padding:12px 14px;border-radius:14px;font:700 16px/1.35 "Atkinson","Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2);text-align:center;'+
+      (ok?'background:#dcfce7;border:2px solid #15803d;color:#14532d':'background:#fff3c4;border:2px solid #c99a00;color:#5c4300');
+    e.textContent=txt;clearTimeout(e._t);e._t=setTimeout(function(){e.remove()},6000);
+  }
+  function forcer(){
+    if(enCours)return;
+    if(!confirm('Forcer la mise à jour de l’appli ?\n\nTes carnets et tes saisies restent sur l’appareil.\nIl faut du réseau (Wi-Fi ou 4G).'))return;
+    enCours=true;message('🔄 Mise à jour en cours…');
+    var dossier=location.pathname.replace(/[^\/]*$/,'');
+    /* sw.js de l'appli : celui qui pilote la page, sinon dans le dossier, sinon un dossier au-dessus (pages « prof/ ») */
+    var sc=navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL;
+    function lireSW(u){return fetch(u.split('?')[0]+'?maj='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('serveur');return r.text()})}
+    (sc?lireSW(sc):Promise.reject()).catch(function(){return lireSW(dossier+'sw.js')}).catch(function(){return lireSW(dossier+'../sw.js')}).then(function(t){
+      try{window.dispatchEvent(new Event('eps-avant-maj'))}catch(e){}
+      /* nom du cache de l'appli, ex. « musculation-eleves-v2.19 » → on efface les « musculation-eleves-v… » */
+      var m=t.match(/['"]([A-Za-z0-9_.\-]*?)v\d+(?:\.\d+)?['"]/),prefixe=m?m[1]:null;
+      var fichiers=[location.href.split('#')[0],dossier,dossier+'index.html'];
+      [].forEach.call(document.querySelectorAll('script[src],link[rel=stylesheet][href],link[rel=manifest][href]'),function(x){
+        var u=x.src||x.href;if(u&&u.indexOf(location.origin)===0)fichiers.push(u);
+      });
+      var recharger=Promise.all(fichiers.map(function(u){return fetch(u,{cache:'reload'}).catch(function(){})}));
+      var vider=(window.caches&&prefixe)?caches.keys().then(function(ks){
+        return Promise.all(ks.filter(function(k){return k.indexOf(prefixe)===0&&/^v\d/.test(k.slice(prefixe.length))}).map(function(k){return caches.delete(k)}));
+      }):Promise.resolve();
+      var desinscrire=navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(function(reg){return reg&&reg.unregister()}):Promise.resolve();
+      return Promise.all([recharger,vider,desinscrire]);
+    }).then(function(){
+      try{sessionStorage.setItem('eps-maj-forcee','1')}catch(e){}
+      var u=location.pathname+location.search.replace(/([?&])maj=\d+&?/,'$1').replace(/[?&]$/,'');
+      u+=(u.indexOf('?')<0?'?':'&')+'maj='+Date.now()+location.hash;
+      location.replace(u);
+    }).catch(function(){
+      enCours=false;
+      message('⚠️ Pas de réseau : mise à jour impossible pour l’instant. L’appli reste utilisable comme avant.');
+    });
+  }
+  /* après le rechargement : message de confirmation et adresse remise au propre */
+  function apres(){
+    var fait=false;try{fait=sessionStorage.getItem('eps-maj-forcee')==='1';sessionStorage.removeItem('eps-maj-forcee')}catch(e){}
+    if(/[?&]maj=\d+/.test(location.search)){
+      var q=location.search.replace(/([?&])maj=\d+&?/,'$1').replace(/[?&]$/,'');
+      try{history.replaceState(null,'',location.pathname+q+location.hash)}catch(e){}
+    }
+    if(fait)setTimeout(function(){message('✓ Appli mise à jour.',true)},600);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apres);else apres();
+  window.EPSMaj=window.EPSMaj||{};window.EPSMaj.forcer=forcer;
+})();
+
+/* ---------------------------------------------------------------------
    Numéro de version, lisible, en haut à droite, 8 px sous le bord (21/11/2026 : collé au bord, Safari sur iPad
    le prenait pour la barre du haut et brouillait toute la bande supérieure) (ex. « v1.2 ») : 13 px sur une pastille claire (13/11/2026 : l'ancien 10 px gris était illisible).
    Version réellement installée = nom du cache de l'appli (marche hors
@@ -213,75 +283,6 @@
     var m=t&&t.match(/['"]([A-Za-z0-9_.\-]*?)(v\d+(?:\.\d+)?)['"]/);if(!m)return;
     depuisCache(m[1]).then(function(v){v=v||m[2];ecrire(cle,m[1]+'|'+v);montrer(v)});
   }).catch(function(){});
-})();
-
-/* ---------------------------------------------------------------------
-   Forcer la mise à jour (12/12/2026) — lien « 🔄 Forcer la mise à jour » en bas de page.
-   Cas réglé : un élève (Musculation, 11/12/2026) ne récupérait pas la nouvelle version :
-   appli de l'écran d'accueil sans « rafraîchir », Wi-Fi lent (on retombe sur la copie gardée).
-   Ce que fait le bouton, dans l'ordre :
-     1. vérifie que le serveur répond (sinon : rien n'est touché, l'appli reste utilisable hors ligne) ;
-     2. prévient l'appli (évènement « eps-avant-maj ») pour qu'elle enregistre ce qui est en cours ;
-     3. retélécharge la page et ses fichiers en ignorant les copies gardées ;
-     4. efface la copie hors ligne de CETTE appli seulement (caches « nomappli-vX.Y ») et son service worker ;
-     5. recharge la page. Les carnets et réglages (stockage local) ne sont JAMAIS effacés.
-   Utilisable aussi depuis une appli : EPSMaj.forcer().
-   --------------------------------------------------------------------- */
-(function(){
-  'use strict';
-  if(window.EPSMaj&&window.EPSMaj.forcer)return;
-  var enCours=false;
-  function message(txt,ok){
-    if(!document.body)return;
-    var e=document.getElementById('eps-maj-msg');
-    if(!e){e=document.createElement('div');e.id='eps-maj-msg';e.setAttribute('role','status');document.body.appendChild(e);}
-    e.style.cssText='position:fixed;left:12px;right:12px;bottom:max(24px,calc(env(safe-area-inset-bottom) + 24px));z-index:2147483001;padding:12px 14px;border-radius:14px;font:700 16px/1.35 "Atkinson","Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.2);text-align:center;'+
-      (ok?'background:#dcfce7;border:2px solid #15803d;color:#14532d':'background:#fff3c4;border:2px solid #c99a00;color:#5c4300');
-    e.textContent=txt;clearTimeout(e._t);e._t=setTimeout(function(){e.remove()},6000);
-  }
-  function forcer(){
-    if(enCours)return;
-    if(!confirm('Forcer la mise à jour de l’appli ?\n\nTes carnets et tes saisies restent sur l’appareil.\nIl faut du réseau (Wi-Fi ou 4G).'))return;
-    enCours=true;message('🔄 Mise à jour en cours…');
-    var dossier=location.pathname.replace(/[^\/]*$/,'');
-    /* sw.js de l'appli : celui qui pilote la page, sinon dans le dossier, sinon un dossier au-dessus (pages « prof/ ») */
-    var sc=navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL;
-    function lireSW(u){return fetch(u.split('?')[0]+'?maj='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('serveur');return r.text()})}
-    (sc?lireSW(sc):Promise.reject()).catch(function(){return lireSW(dossier+'sw.js')}).catch(function(){return lireSW(dossier+'../sw.js')}).then(function(t){
-      try{window.dispatchEvent(new Event('eps-avant-maj'))}catch(e){}
-      /* nom du cache de l'appli, ex. « musculation-eleves-v2.19 » → on efface les « musculation-eleves-v… » */
-      var m=t.match(/['"]([A-Za-z0-9_.\-]*?)v\d+(?:\.\d+)?['"]/),prefixe=m?m[1]:null;
-      var fichiers=[location.href.split('#')[0],dossier,dossier+'index.html'];
-      [].forEach.call(document.querySelectorAll('script[src],link[rel=stylesheet][href],link[rel=manifest][href]'),function(x){
-        var u=x.src||x.href;if(u&&u.indexOf(location.origin)===0)fichiers.push(u);
-      });
-      var recharger=Promise.all(fichiers.map(function(u){return fetch(u,{cache:'reload'}).catch(function(){})}));
-      var vider=(window.caches&&prefixe)?caches.keys().then(function(ks){
-        return Promise.all(ks.filter(function(k){return k.indexOf(prefixe)===0&&/^v\d/.test(k.slice(prefixe.length))}).map(function(k){return caches.delete(k)}));
-      }):Promise.resolve();
-      var desinscrire=navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(function(reg){return reg&&reg.unregister()}):Promise.resolve();
-      return Promise.all([recharger,vider,desinscrire]);
-    }).then(function(){
-      try{sessionStorage.setItem('eps-maj-forcee','1')}catch(e){}
-      var u=location.pathname+location.search.replace(/([?&])maj=\d+&?/,'$1').replace(/[?&]$/,'');
-      u+=(u.indexOf('?')<0?'?':'&')+'maj='+Date.now()+location.hash;
-      location.replace(u);
-    }).catch(function(){
-      enCours=false;
-      message('⚠️ Pas de réseau : mise à jour impossible pour l’instant. L’appli reste utilisable comme avant.');
-    });
-  }
-  /* après le rechargement : message de confirmation et adresse remise au propre */
-  function apres(){
-    var fait=false;try{fait=sessionStorage.getItem('eps-maj-forcee')==='1';sessionStorage.removeItem('eps-maj-forcee')}catch(e){}
-    if(/[?&]maj=\d+/.test(location.search)){
-      var q=location.search.replace(/([?&])maj=\d+&?/,'$1').replace(/[?&]$/,'');
-      try{history.replaceState(null,'',location.pathname+q+location.hash)}catch(e){}
-    }
-    if(fait)setTimeout(function(){message('✓ Appli mise à jour.',true)},600);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apres);else apres();
-  window.EPSMaj=window.EPSMaj||{};window.EPSMaj.forcer=forcer;
 })();
 
 /* ---------------------------------------------------------------------
