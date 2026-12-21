@@ -250,7 +250,7 @@ VIEWS.accueil = () => {
     <h3>${esc(S.titre)}</h3><p>${esc(S.obj)}</p><p class="small muted">${PASS_TXT[S.passage]}${S.tirage ? " · tirage au sort" : ""}</p><p class="small muted">Au programme : ${ex.join(" · ")}</p>
     <div class="actions"><button class="btn" type="button" data-open-s="${i}">Voir la séance</button><a class="btn ghost" href="${PDF(S.id)}">PDF</a></div></article>`; }).join("");
   return `<section class="hero"><h2>Cycle danse · CA3 · Seconde</h2>
-  <p>On part des porters (à deux, puis à 3 ou 4) pour arriver aux procédés de composition : unisson, miroir, cascade, canon, question-réponse, accumulation, lâcher-rattraper. Chaque séance finit par une présentation. En fin de S2, chaque groupe tire au sort son thème ; les contraintes suivent en S4, S5 et S6. Les élèves jouent sur l’effet produit chez le spectateur : émotion, rire, spectaculaire, danger.</p>
+  <p>On part des porters (à deux, puis à 3 ou 4) pour arriver aux procédés de composition : unisson, miroir, cascade, canon, question-réponse, accumulation, lâcher-rattraper. Chaque séance finit par une présentation. En fin de S2, chaque groupe tire au sort son thème ; les contraintes suivent en S4 et S5. Les élèves jouent sur l’effet produit chez le spectateur : émotion, rire, spectaculaire, danger.</p>
   <p class="small muted">Passages : plusieurs groupes ensemble en S1 et S2 ; groupes jumelés de S3 à S6 ; seul devant la classe en S7 et S8 (évaluation).</p>
   <div class="actions"><a class="btn" href="${PDF("cycle-complet")}">Cycle complet (PDF)</a><button class="btn ghost" type="button" data-print="cycle">Imprimer le cycle</button><button class="btn ghost" type="button" data-tab="tirage">Tirage au sort</button></div></section>
   <div class="agrid">${cards}</div>
@@ -332,7 +332,7 @@ VIEWS.leviers = () => `<h2>Les focales : l’effet sur le spectateur</h2><p>Une 
 const TK = "danse2de_tirages";
 function tirState(){ const s = LS.get(TK, null); if(s && s.classes) return s; return {cur:"Classe 1", nb:8, classes:{"Classe 1":{}}}; }
 function tirSave(s){ LS.set(TK, s); }
-const ETAPES = [["theme","Thème","S2"],["procede","Procédé imposé","S4"],["levier","Focale dominante","S4"],["espace","Contrainte d’espace","S5"],["porter","Porter imposé","S5"],["temps","Contrainte de temps","S6"]];
+const ETAPES = [["theme","Thème","S2"],["procede","Procédé imposé","S4"],["levier","Focale dominante","S4"],["espace","Contrainte d’espace","S5"],["porter","Porter imposé","S5"],["temps","Contrainte de temps","facultatif"]];
 const listeDe = k => k === "theme" ? THEMES.map(t => t.t) : CONTRAINTES[k].l;
 function tirer(cl, g, k){
   const L = listeDe(k), pris = Object.values(cl).map(x => x && x[k]).filter(v => v != null);
@@ -358,18 +358,18 @@ VIEWS.tirage = () => {
       ? `<td class="vide"><button class="btn mini ghost" type="button" data-tire="${g}|${e[0]}">Tirer</button></td>`
       : `<td>${esc(valeur(e[0], x[e[0]]))}${e[0] === "theme" ? `<br><span class="small muted">${esc(THEMES[x.theme].arg)} (focale suggérée : ${esc(LEVIERS.find(l => l.id === THEMES[x.theme].lev).nom)})</span>${pistesHTML(x.theme, true)}` : ""} <button class="rel noprint" type="button" title="Joker : relancer (une fois par groupe)" data-joker="${g}|${e[0]}" ${x.joker ? "disabled" : ""}>↻</button></td>`).join("")}<td>${x.joker ? "utilisé" : "disponible"}</td></tr>`; };
   return `<h2>Tirage au sort</h2>
-  <p>Fin de S2 : thème (les groupes y réfléchissent jusqu’à la S3 et choisissent les porters qui le racontent). S4 : procédé imposé tiré au sort, et focale dominante, celle qui sert le thème (↻ pour en changer). S5 : contrainte d’espace et porter imposé. S6 : contrainte de temps. Deux groupes d’une même classe n’ont pas le même thème tant que la liste le permet. Un joker par groupe pour tout le cycle (↻). Les tirages restent sur cet appareil.</p>
+  <p>Fin de S2 : thème (les groupes y réfléchissent jusqu’à la S3 et choisissent les porters qui le racontent). S4 : procédé imposé tiré au sort, et focale dominante, celle qui sert le thème (↻ pour en changer). S5 : contrainte d’espace et porter imposé ; la contrainte de temps est facultative, pour les groupes en avance. S6 : plus aucun tirage. Deux groupes d’une même classe n’ont pas le même thème tant que la liste le permet. Un joker par groupe pour tout le cycle (↻). Les tirages restent sur cet appareil.</p>
   <div class="form noprint"><label>Classe <select id="tir-cl">${Object.keys(s.classes).map(c => `<option ${c === s.cur ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
   <button class="btn ghost mini" type="button" id="tir-add">Nouvelle classe</button><button class="btn ghost mini" type="button" id="tir-ren">Renommer</button>
   <label>Nombre de groupes <select id="tir-nb">${[5,6,7,8,9,10].map(n => `<option ${n === s.nb ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
-  <div class="actions noprint">${["S2","S4","S5","S6"].map(e => `<button class="btn" type="button" data-tous="${e}">Tirer ${e === "S2" ? "le thème (S2)" : e} pour tous les groupes</button>`).join("")}<button class="btn ghost" type="button" data-print="tirages">Imprimer les contrats</button><button class="btn ghost" type="button" id="tir-raz">Effacer cette classe</button></div>
+  <div class="actions noprint">${["S2","S4","S5"].map(e => `<button class="btn" type="button" data-tous="${e}">Tirer ${e === "S2" ? "le thème (S2)" : e} pour tous les groupes</button>`).join("")}<button class="btn ghost" type="button" data-print="tirages">Imprimer les contrats</button><button class="btn ghost" type="button" id="tir-raz">Effacer cette classe</button></div>
   ${big}
   <table class="tab scroll tirtab"><tr><th>Groupe</th>${ETAPES.map(e => `<th>${e[1]} <span class="small muted">${e[2]}</span></th>`).join("")}<th>Joker</th></tr>${G.map(ligne).join("")}</table>`;
 };
 function contratHTML(g, x, cl){
   const v = k => x && x[k] != null ? esc(valeur(k, x[k])) : "……………………………";
   return `<div class="pg"><h2>Contrat de composition · ${g}${x && x.nom ? " · " + esc(x.nom) : ""}</h2><p class="small">Classe : ${esc(cl)} · Cycle danse CA3 Seconde</p>
-  <table class="tab"><tr><th>Thème (S2)</th><td>${v("theme")}${x && x.theme != null ? ` — ${esc(THEMES[x.theme].arg)}${pistesHTML(x.theme)}` : ""}</td></tr><tr><th>Procédé imposé (S4)</th><td>${v("procede")}</td></tr><tr><th>Focale dominante (S4)</th><td>${v("levier")}</td></tr><tr><th>Contrainte d’espace (S5)</th><td>${v("espace")}</td></tr><tr><th>Porter imposé (S5)</th><td>${v("porter")}</td></tr><tr><th>Contrainte de temps (S6)</th><td>${v("temps")}</td></tr></table>
+  <table class="tab"><tr><th>Thème (S2)</th><td>${v("theme")}${x && x.theme != null ? ` — ${esc(THEMES[x.theme].arg)}${pistesHTML(x.theme)}` : ""}</td></tr><tr><th>Procédé imposé (S4)</th><td>${v("procede")}</td></tr><tr><th>Focale dominante (S4)</th><td>${v("levier")}</td></tr><tr><th>Contrainte d’espace (S5)</th><td>${v("espace")}</td></tr><tr><th>Porter imposé (S5)</th><td>${v("porter")}</td></tr><tr><th>Contrainte de temps (facultative)</th><td>${v("temps")}</td></tr></table>
   ${projetCorps()}</div>`;
 }
 function projetCorps(){
@@ -432,7 +432,7 @@ function evalHTML(){
 VIEWS.eval = () => `<h2>Évaluation · /20</h2><p class="warnbox">Proposition à valider en équipe : la Seconde n’a pas de référentiel de CCF. Format inspiré des épreuves de danse collective (3 à 5 danseurs, 1 min 30 à 2 min, titre et argument, spectateurs-lecteurs).</p>
   <div class="actions noprint"><button class="btn ghost" type="button" data-print="evaluation">Imprimer la grille</button><a class="btn ghost" href="${PDF("evaluation")}">PDF</a><button class="btn" type="button" data-tab="notation">Saisir les notes</button></div>
   ${evalHTML()}
-  <h3>Grille de l’équipe : dimension artistique (Composer)</h3>${imgHTML("grille-dimension-artistique")}
+  <h3>Grille de l’équipe d’origine : dimension artistique (Composer, 6 points)</h3><p class="small muted">Point de départ de la partie Composer ci-dessus, qui en modifie la ligne « procédés » et ajoute « Propos et effet lisibles ».</p>${imgHTML("grille-dimension-artistique")}
   <h3>Lien avec le cycle</h3><table class="tab scroll"><tr><th>Élément</th><th>Préparé en</th><th>Statut</th></tr>${EVAL.lien.map(l => `<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td>${/S4 à S6|S5 à S8/.test(l[1]) ? "à surveiller : peu de séances" : "ok"}</td></tr>`).join("")}</table>`;
 
 /* ---------- Notation (reste sur l'appareil) ---------- */
@@ -440,14 +440,17 @@ const NK = "danse2de_notes";
 function notState(){ const s = LS.get(NK, null); return s && s.classes ? s : {cur:"Classe 1", classes:{"Classe 1":{eleves:[], grp:{}, el:{}}}}; }
 function notSave(s){ LS.set(NK, s); }
 const COMP = EVAL.afl1.filter(e => e.qui === "groupe"), INTERP = EVAL.afl1.filter(e => e.qui === "élève");
+const ptsDe = L => L.reduce((a, e) => a + e.pts, 0);
+/* une note saisie avec l'ancien barème ne dépasse jamais le nouveau maximum de la ligne */
+const borne = (v, e) => Math.min(+v || 0, e.pts);
 const VALS = e => e.rep.map(r => parseFloat((r.match(/(\d+(?:,\d+)?)\s*$/) || [0, "0"])[1].replace(",", ".")));
 function optDeg(e, v, attr){ const vs = [...new Set([].concat(...e.rep.map(r => (r.match(/(\d+(?:,\d+)?)/g) || []).map(x => parseFloat(x.replace(",", "."))))))].filter(x => x <= e.pts).sort((a, b) => a - b);
   return `<select ${attr}><option value="">—</option>${vs.map(x => `<option value="${x}" ${+v === x && v !== "" && v != null ? "selected" : ""}>${String(x).replace(".", ",")}</option>`).join("")}</select>`; }
 function optAfl(a, v, attr){ return `<select ${attr}><option value="">—</option>${a.deg.map(d => `<option value="${d[1]}" ${v !== "" && v != null && +v === d[1] ? "selected" : ""}>${esc(d[0])} ${String(d[1]).replace(".", ",")}</option>`).join("")}</select>`; }
 function noteEleve(c, e){
   const g = c.grp[e.g] || {}, x = c.el[e.nom] || {};
-  const comp = COMP.reduce((a, k, i) => a + (+g["c" + i] || 0), 0);
-  const p = n => INTERP.reduce((a, k, i) => a + (+x[n + i] || 0), 0);
+  const comp = COMP.reduce((a, k, i) => a + borne(g["c" + i], k), 0);
+  const p = n => INTERP.reduce((a, k, i) => a + borne(x[n + i], k), 0);
   const interp = Math.max(p("a"), p("b"));
   const tot = comp + interp + (+x.afl2 || 0) + (+x.afl3 || 0);
   return {comp, interp, tot};
@@ -455,7 +458,7 @@ function noteEleve(c, e){
 VIEWS.notation = () => {
   const s = notState(), c = s.classes[s.cur] || (s.classes[s.cur] = {eleves:[], grp:{}, el:{}});
   const groupes = [...new Set(c.eleves.map(e => e.g).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", {numeric:true}));
-  const gtab = groupes.length ? `<h3>Composer · note du groupe (S8)</h3><table class="tab scroll nt"><tr><th>Groupe</th>${COMP.map(e => `<th>${esc(e.el.replace("Composer · ", ""))} /${e.pts}</th>`).join("")}<th>Total /6</th></tr>${groupes.map(g => { const v = c.grp[g] || {}; return `<tr><td>${esc(g)}</td>${COMP.map((e, i) => `<td>${optDeg(e, v["c" + i], `data-ng="${esc(g)}|c${i}"`)}</td>`).join("")}<td class="tot">${String(COMP.reduce((a, e, i) => a + (+v["c" + i] || 0), 0)).replace(".", ",")}</td></tr>`; }).join("")}</table>` : "";
+  const gtab = groupes.length ? `<h3>Composer · note du groupe (S8)</h3><table class="tab scroll nt"><tr><th>Groupe</th>${COMP.map(e => `<th>${esc(e.el.replace("Composer · ", ""))} /${e.pts}</th>`).join("")}<th>Total /${ptsDe(COMP)}</th></tr>${groupes.map(g => { const v = c.grp[g] || {}; return `<tr><td>${esc(g)}</td>${COMP.map((e, i) => `<td>${optDeg(e, v["c" + i], `data-ng="${esc(g)}|c${i}"`)}</td>`).join("")}<td class="tot">${String(COMP.reduce((a, e, i) => a + borne(v["c" + i], e), 0)).replace(".", ",")}</td></tr>`; }).join("")}</table>` : "";
   const etab = c.eleves.length ? `<h3>Interpréter (meilleur des deux passages), AFL2, AFL3</h3><table class="tab scroll nt"><tr><th>Élève</th><th>Groupe</th>${INTERP.map(e => `<th>S7 · ${esc(e.el.replace("Interpréter · ", ""))}</th>`).join("")}${INTERP.map(e => `<th>S8 · ${esc(e.el.replace("Interpréter · ", ""))}</th>`).join("")}<th>AFL2</th><th>AFL3</th><th>/20</th></tr>
     ${c.eleves.map((e, k) => { const x = c.el[e.nom] || {}, n = noteEleve(c, e); return `<tr><td>${esc(e.nom)}</td><td><select data-eg="${k}">${["", ...Array.from({length:10}, (_, i) => "G" + (i + 1))].map(g => `<option ${g === e.g ? "selected" : ""}>${g}</option>`).join("")}</select></td>${INTERP.map((q, i) => `<td>${optDeg(q, x["a" + i], `data-ne="${k}|a${i}"`)}</td>`).join("")}${INTERP.map((q, i) => `<td>${optDeg(q, x["b" + i], `data-ne="${k}|b${i}"`)}</td>`).join("")}<td>${optAfl(EVAL.afl2, x.afl2, `data-ne="${k}|afl2"`)}</td><td>${optAfl(EVAL.afl3, x.afl3, `data-ne="${k}|afl3"`)}</td><td class="tot">${String(Math.round(n.tot * 4) / 4).replace(".", ",")}</td></tr>`; }).join("")}</table>` : "";
   return `<h2>Saisie des notes</h2><p>Les noms et les notes restent sur cet appareil (rien n’est envoyé en ligne). Importer la liste de la classe depuis Pronote (export .csv ou liste collée), répartir les élèves en groupes, puis saisir les degrés. L’export CSV est prêt pour Pronote.</p>
@@ -477,7 +480,7 @@ function importNoms(txt){
 }
 function exportCSV(){
   const s = notState(), c = s.classes[s.cur];
-  const L = [["Élève","Groupe","Composer /6","Interpréter /6","AFL2 /4","AFL3 /4","Note /20"].join(";")];
+  const L = [["Élève","Groupe","Composer /" + ptsDe(COMP),"Interpréter /" + ptsDe(INTERP),"AFL2 /4","AFL3 /4","Note /20"].join(";")];
   c.eleves.forEach(e => { const x = c.el[e.nom] || {}, n = noteEleve(c, e); L.push([e.nom, e.g, n.comp, n.interp, x.afl2 || "", x.afl3 || "", Math.round(n.tot * 4) / 4].map(v => String(v).replace(".", ",")).join(";")); });
   const b = new Blob(["﻿" + L.join("\n")], {type:"text/csv;charset=utf-8"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `danse-2de-${s.cur.replace(/\W+/g, "-")}.csv`; document.body.appendChild(a); a.click(); a.remove();
@@ -485,7 +488,7 @@ function exportCSV(){
 VIEWS.sources = () => `<h2>Repères et sources</h2>
   <p>Les procédés, les règles de sécurité et le format de la chorégraphie s’appuient sur les documents ci-dessous. Trois des liens fournis (P. Messin, Dijon, bjerome) n’ont pas pu être lus automatiquement : ils sont listés pour être consultés directement.</p>
   <table class="tab scroll"><tr><th>Document</th><th>Ce qu’on en a retenu</th></tr>${SOURCES.map(s => `<tr><td>${s[2] ? `<a href="${esc(s[2])}">${esc(s[0])}</a>` : esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table>
-  <h3>Repères de spécialiste</h3><ul><li>Un porter de danse se juge sur sa liaison (entrée et sortie), pas sur sa hauteur. Le contact improvisation (point de contact qui roule, poids partagé) est la meilleure porte d’entrée pour des débutants.</li><li>En Seconde, viser 1 min 30 à 2 min : au-delà, la mémoire et la qualité baissent.</li><li>Le procédé imposé par tirage oblige à composer ; la focale choisie oblige à interpréter. Les deux ensemble évitent la « suite de figures ».</li><li>La musique se choisit tôt (S5 au plus tard) : changer de musique en S6 fait perdre une séance.</li></ul>`;
+  <h3>Repères de spécialiste</h3><ul><li>Un porter de danse se juge sur sa liaison (entrée et sortie), pas sur sa hauteur. Le contact improvisation (point de contact qui roule, poids partagé) est la meilleure porte d’entrée pour des débutants.</li><li>En Seconde, viser 1 min 30 à 2 min : au-delà, la mémoire et la qualité baissent.</li><li>Le procédé imposé par tirage oblige à composer ; la focale choisie oblige à interpréter. Les deux ensemble évitent la « suite de figures ».</li><li>La musique se choisit tôt (validée en S3) : changer de musique en S6 fait perdre une séance.</li></ul>`;
 
 const TABS = [["accueil","Accueil"],["seances","Séances"],["porters","Porters"],["figdyn","Figures dynamiques"],["procedes","Procédés"],["leviers","Focales"],["tirage","Tirage au sort"],["cartes","Cartes de création"],["parametres","Paramètres"],["oeuvres","Œuvres"],["miroir","Miroir vidéo"],["passages","Passages"],["echauff","Échauffements"],["securite","Sécurité"],["banque","Banque"],["diff","Différenciation"],["eval","Évaluation"],["notation","Notes"],["sources","Sources"]];
 const tabH = (location.hash.match(/^#tab-(\w+)/) || [])[1];
@@ -549,7 +552,7 @@ function stopTimer(){ if(TM) clearInterval(TM); TM = null; $("#timer").hidden = 
 function printContent(kind){
   if(/^S\d$/.test(kind)) return seanceHTML(SEANCES.findIndex(s => s.id === kind), true);
   if(kind === "cycle"){
-    const som = `<section class="seance"><h2>Cycle danse CA3 · Seconde · 8 séances de 75 min</h2><p>Des porters aux procédés de composition. Groupes affinitaires de 3 à 5, tatamis. Tirage au sort du thème en fin de S2, puis de contraintes en S4 à S6.</p><table class="tab"><tr><th>Séance</th><th>Titre</th><th>Passage</th><th>Porters</th></tr>${SEANCES.map(S => `<tr><th>${S.id}</th><td>${esc(S.titre)}</td><td>${PASS_TXT[S.passage].replace("Passage : ", "")}</td><td>${S.porters.join(", ")}</td></tr>`).join("")}</table>
+    const som = `<section class="seance"><h2>Cycle danse CA3 · Seconde · 8 séances de 75 min</h2><p>Des porters aux procédés de composition. Groupes affinitaires de 3 à 5, tatamis. Tirage au sort du thème en fin de S2, puis de contraintes en S4 et S5.</p><table class="tab"><tr><th>Séance</th><th>Titre</th><th>Passage</th><th>Porters</th></tr>${SEANCES.map(S => `<tr><th>${S.id}</th><td>${esc(S.titre)}</td><td>${PASS_TXT[S.passage].replace("Passage : ", "")}</td><td>${S.porters.join(", ")}</td></tr>`).join("")}</table>
       <h3>Évaluation</h3><p>${esc(EVAL.regle)}</p></section>`;
     return som + SEANCES.map((S, i) => seanceHTML(i, true)).join("");
   }
