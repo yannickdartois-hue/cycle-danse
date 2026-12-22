@@ -269,7 +269,7 @@ const SEANCES = [
    deroul:["Footing 3 min : A court, B le suit ; A change de déplacement toutes les 5 s (pas chassés, talons-fesses, à reculons…).","Au top : face à face, saisie aux coudes, on descend accroupis et on remonte ensemble. Au top : saut et arrêt pile, puis la même chose sans faire de bruit.","Traversées par vagues, d’un côté du tatami à l’autre : marche de l’éléphant, brouette (P19), saute-mouton (P18), roulade avant, déménageur à 3.","Articulaire et gainage (3 min) : culbuto, enroulement arrière ; poignets à deux (A à genoux, B s’appuie et pousse sur lui) ; cervicales (A pousse, B résiste) ; planches."],
    crit:"Arrêts nets et silencieux. Dans la brouette, prise au-dessus des genoux. Dans le saute-mouton, on pousse sur les mains, on ne s’assoit pas sur le dos.",
    reussite:"Chaque vague traverse à l’unisson et repart en cascade derrière la précédente.",
-   moins:"Traversées en marchant ; pas de déménageur à 3.", plus:"Roulade avant à deux ; ATR contre le partenaire (pareur obligatoire).", schema:"img:figures-deux"},
+   moins:"Traversées en marchant ; pas de déménageur à 3.", plus:"Roulade avant à deux ; ATR contre le partenaire (pareur obligatoire).", schema:"img:figures-a-deux-1+img:figures-a-deux-2"},
   {titre:"Contrepoids à deux, à trois, à quatre", duree:13, cat:"Contact, transfert de poids", dispo:"Par deux dans son espace, puis par 3 ou 4. Groupe de 3 : un trio qui tourne. Groupe de 5 : un duo et un trio.",
    roles:"Le duo travaille. Le 3e élève pare (à un pas, mains ouvertes) et compte. Dans la bouteille saoule, deux pareurs et un voltigeur. Les rôles tournent à chaque figure.",
    deroul:["Échauffement des porters : au top, A s’allonge sur le ventre, B s’allonge sur son dos, puis on renverse la figure. Au top, A se met en boule, B s’allonge dos contre dos pour épouser la boule. Au top, A se met à 4 pattes, B s’allonge dessus.","P1 Contrepoids face à face, bras tendus : on s’assoit à deux et on remonte, puis à quatre en carré.","P2 Dos à dos : on descend et on remonte sans se tenir.","P10 Bouteille saoule à trois, de 20° à 30° ; variante bouteille à l’ATR pour les plus à l’aise, avec deux pareurs."],
@@ -281,7 +281,7 @@ const SEANCES = [
    deroul:["Seul, en 20 s, créer un solo vertical qui tient 5 s immobile sans chuter ; puis un solo horizontal. Chercher plus difficile : moins d’appuis, plus haut, renversé, ou « ce que le voisin n’aura pas pensé à faire ».","Seul, enchaîner ses deux solos par une liaison : choisir l’ordre, la direction et le déplacement (marche, roulade, tour).","Par deux, créer un duo horizontal et un duo vertical. Démonstration des lignes d’appuis par le professeur : appuis du voltigeur sur ceux du porteur, on ne saute pas, on prévient, on cherche au sol avant de monter."],
    crit:"5 s immobiles vraies, démontage maîtrisé (on redescend par où on est monté). On cherche d’abord au sol.",
    reussite:"Chaque élève a 2 solos et chaque duo 2 duos, tenus 5 s sans chute.",
-   moins:"Solos à 3 appuis ; duo au sol uniquement.", plus:"Duo avec entrée et sortie en mouvement (vers S2).", schema:"img:elements-dynamiques"},
+   moins:"Solos à 3 appuis ; duo au sol uniquement.", plus:"Duo avec entrée et sortie en mouvement (vers S2).", schema:"img:elements-dyn-1"},
   {titre:"Le duo dansé", duree:18, cat:"Situation finale", dispo:"Par deux dans l’espace du groupe. Musique lente en boucle.",
    roles:"Chaque duo crée son enchaînement ; dans un trio, le 3e pare pendant les duos et danse les liaisons. Le professeur passe valider la sécurité de chaque duo.",
    deroul:["Reprendre ses figures de l’exercice 2 : 1 solo chacun et 2 duos (1 horizontal, 1 vertical).","Ne plus tenir 5 s : on arrive en mouvement, on donne son poids, on repart sans s’arrêter. On garde le même démontage qu’à l’exercice 2, plus lentement si besoin.","2 déplacements à l’unisson strict (même chose au même moment), qui relient les figures.","1 début et 1 fin immobiles et nets : ce sont les seuls arrêts.","Répéter 3 fois sur la musique, la dernière sans parler."],
@@ -310,7 +310,7 @@ const SEANCES = [
    deroul:["Footing 3 min.","Traversées par vagues, des 4 côtés : MG, TF, PC, CP… à l’unisson dans le groupe, en cascade entre les groupes.","Roue : main, main, pied, pied ; poussée de la jambe avant, le bassin passe au-dessus des mains.","Roulade avant, roulade arrière."],
    crit:"Roue dans une ligne droite, jambes tendues au-dessus. Roulade : menton rentré, on roule sur le dos rond, jamais sur la tête.",
    reussite:"Chaque vague traverse à l’unisson ; chaque élève réussit une roue et une roulade dans l’axe.",
-   moins:"Roue à genoux pliés ; roulade sur plan incliné.", plus:"ATR contre un partenaire pareur ; enchaîner roulade avant et roulade arrière.", schema:"img:figures-deux"},
+   moins:"Roue à genoux pliés ; roulade sur plan incliné.", plus:"ATR contre un partenaire pareur ; enchaîner roulade avant et roulade arrière.", schema:"img:figures-a-deux-1+img:figures-a-deux-2"},
   {titre:"À deux, à trois : saute-mouton, porter", duree:13, cat:"Porters", dispo:"Par groupe dans son espace. Groupe de 3 : on tourne. Groupe de 4 ou 5 : le dernier pare et compte.",
    roles:"Les rôles tournent à chaque figure : porteur, voltigeur, pareur. Le pareur est à un pas, mains ouvertes.",
    deroul:["Saute-mouton à 2, puis à 3 (le premier saute, se baisse, le suivant saute les deux) : P18.","Porter à 3 : P9 L’envolée à trois, ou P10 La bouteille saoule, ou P11 Le brancard pour les groupes à l’aise.","Entrer dans le porter en mouvement (2 pas, puis le porter) et en sortir en mouvement."],
@@ -758,7 +758,7 @@ function svgScene(mode){
     [[130,150],[160,170],[200,150],[230,170],[140,110],[180,120],[220,110],[190,90]].forEach(p => s += dancer(p[0], p[1]));
     for(let i = 0; i < 8; i++) s += dancer(104 + i*22, 30, "#0e7490");
     for(let i = 0; i < 7; i++){ s += dancer(68, 64 + i*22, "#94a3b8"); s += dancer(292, 64 + i*22, "#94a3b8"); }
-    s += label(180, 16, "JUGES : 5 s · immobile · démontage (sur 3)", "dz-t");
+    s += label(180, 16, "JUGES : les 3 points du jour", "dz-t");
     s += label(180, 236, "le côté qui danse (environ 8 élèves) est entré sur le tatami", "dz-s");
     s += `<text x="40" y="140" text-anchor="middle" class="dz-s" transform="rotate(-90 40 140)">spectateurs</text><text x="320" y="140" text-anchor="middle" class="dz-s" transform="rotate(90 320 140)">spectateurs</text>`;
     s += `<path d="M180 262 m-40 0 a40 14 0 1 0 80 0 a40 14 0 1 0 -80 0" fill="none" stroke="#1c2128" stroke-width="1.6"/>` + label(180, 286, "puis on tourne : chaque côté danse, juge, regarde", "dz-s");
@@ -881,6 +881,10 @@ function friseHTML(k){ const F = FRISES[k]; if(!F) return ""; return `<div class
 function leviersHTML(){ return `<div class="dz"><div class="dz-lv">${LEVIERS.map(l => `<div style="background:${l.c}"><b>${escD(l.nom)}</b><span>${escD(l.but)}</span><span>→ ${escD(l.moyens[0])}</span></div>`).join("")}</div><p class="cap">Un même porter, quatre effets : on change l’énergie, la vitesse et le regard, pas la figure.</p></div>`; }
 
 const PLANCHES = {
+  "figures-a-deux-1":"Figures à deux et à trois, page 1 : brouettes, saute-moutons, roulades. Les figures à étiquette rouge sont réservées aux élèves à l’aise, avec un pareur.",
+  "figures-a-deux-2":"Figures à deux et à trois, page 2 : contrepoids, dos à dos, bouteille saoule. Les figures à étiquette rouge sont réservées aux élèves à l’aise, avec un pareur.",
+  "elements-dyn-1":"Éléments dynamiques, pour commencer (n° 3, 4, 5, 6, 9 et 11).",
+  "elements-dyn-2":"Éléments dynamiques sur validation du professeur uniquement : jamais en autonomie.",
   "figures-deux":"Figures à deux et à trois : brouettes, saute-moutons, roulades, descentes en contrepoids, bouteille saoule.",
   "contrepoids":"Échauffement : bouteille saoule, descente accroupie en contrepoids, appui et repoussé gainé.",
   "elements-dynamiques":"Exemples d’éléments dynamiques (fiche n° 5).",
@@ -888,7 +892,7 @@ const PLANCHES = {
   "echauffement-banc-2":"Échauffement à deux (exercices 8 à 12) et appuis faciaux.",
   "grille-dimension-artistique":"Grille de l’équipe EPS du lycée Pompidou : dimension artistique en acrosport Seconde, 6 points."
 };
-function imgHTML(n){ if(!PLANCHES[n]) return ""; return `<figure class="dz dz-img"><img src="img/${n}.jpg" alt="${escD(PLANCHES[n])}" loading="lazy"><figcaption class="cap">${escD(PLANCHES[n])} Planche du document de séance du professeur.</figcaption></figure>`; }
+function imgHTML(n){ if(!PLANCHES[n]) return ""; const pl = /^(figures-a-deux|elements-dyn-)/.test(n); return `<figure class="dz dz-img${pl ? " dz-pl" : ""}"><img src="img/${n}.jpg" alt="${escD(PLANCHES[n])}" loading="lazy"><figcaption class="cap">${escD(PLANCHES[n])}${/^(figures-a-deux|elements-dyn-)/.test(n) ? "" : " Planche du document de séance du professeur."}${pl ? `<b class="pl-zoom"> Toucher pour agrandir.</b><b class="pl-imp"> Planche à imprimer à part (PDF A4, voir Accueil › Documents à imprimer).</b>` : ""}</figcaption></figure>`; }
 function schema(spec){
   if(!spec) return "";
   const i = spec.indexOf(":"), t = i < 0 ? spec : spec.slice(0, i), a = i < 0 ? "" : spec.slice(i + 1);
@@ -1240,4 +1244,22 @@ SOURCES.splice(1, 0, ["Planches d’animations et « 20 commandements » de P. M
   add(F("S5","Échauffement"), "duo:d19,d23,d33,d16,d25,d35");
   const e4 = F("S4","Échauffement"); add(e4, "induc:1,2,3,5");
   e4.plus = (e4.plus ? e4.plus + " " : "") + "Ou : chaque groupe tire une carte inducteur (début, contrainte, mots) et l’improvise 30 s.";
+})();
+
+/* 22/12/2026 (v1.68) : planches illustrées — agrandissement au toucher (hors ligne), et renvoi au PDF dans les fiches imprimées */
+if(typeof document !== "undefined") (function(){
+  const st = document.createElement("style");
+  st.textContent = `.dz-pl img{cursor:zoom-in}.pl-imp{display:none}#printzone .dz-pl img,#printzone .pl-zoom{display:none}#printzone .pl-imp{display:inline}@media print{.dz-pl img,.pl-zoom{display:none}.pl-imp{display:inline}}
+  .pl-plein{position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}.pl-plein img{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto}
+  .pl-plein button{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;min-height:56px;padding:0 22px;font:700 18px/1 Archivo,Arial,sans-serif;color:#fff;background:#12222b;border:0;border-radius:14px}`;
+  document.head.appendChild(st);
+  document.addEventListener("click", e => {
+    const i = e.target.closest && e.target.closest(".dz-pl img"); if(!i) return;
+    e.preventDefault(); e.stopPropagation();
+    const d = document.createElement("div"); d.className = "pl-plein"; d.setAttribute("role","dialog"); d.setAttribute("aria-label", i.alt);
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "✕ Fermer";
+    const g = new Image(); g.src = i.src; g.alt = i.alt; d.append(g, b);
+    const fin = () => { d.remove(); document.removeEventListener("keydown", k); }, k = v => { if(v.key === "Escape") fin(); };
+    b.onclick = fin; document.addEventListener("keydown", k); document.body.appendChild(d); b.focus();
+  }, true);
 })();
