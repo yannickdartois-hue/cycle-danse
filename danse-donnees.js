@@ -64,17 +64,17 @@ const PORTERS = [
   sortie:"Repoussé, le voltigeur part en marchant comme si de rien n’était.",
   secu:"Le porteur est à 30 cm, les mains déjà levées. On commence à 20°, on ne dépasse jamais 45°.",
   dyn:"Effet danger : le porteur joue l’inattention avant la chute (visage vers le public), mains déjà levées, pieds fixes. Dès que le voltigeur bascule, il le regarde (seulement à 20°)."},
- {id:"P5", nom:"La table qui roule", niv:1, nb:2, lev:["spectaculaire","rire"],
-  entree:"Le porteur se met à quatre pattes (la table) en un temps, comme une chute.",
-  porte:"Le voltigeur roule en travers sur son dos (bassin sur le dos plat) pour passer de l’autre côté.",
-  sortie:"Il arrive debout ou accroupi, la table se relève en roulant dans l’autre sens.",
-  secu:"Table gainée, dos plat, mains sous les épaules. On roule sur le haut du dos, jamais sur les reins ni sur la nuque.",
+ {id:"P5", nom:"Le dos à dos roulé", niv:1, nb:2, lev:["spectaculaire","rire"],
+  entree:"Le porteur se met à quatre pattes (la table). Le voltigeur s’assoit à côté de son bassin.",
+  porte:"Il bascule en arrière et roule dos contre dos, têtes du même côté.",
+  sortie:"Il arrive à quatre pattes de l’autre côté et devient la table. On inverse.",
+  secu:"Table gainée, mains sous les épaules. S’asseoir sur le bassin, jamais au creux des reins. Ne pas appuyer sur la nuque ni la tête du porteur.",
   dyn:"En cascade : 3 tables en ligne, le voltigeur roule sur les trois (voir P12)."},
  {id:"P6", nom:"Porté hanche", niv:2, nb:2, lev:["emotion","spectaculaire"],
-  entree:"Le voltigeur arrive en courant (2 pas) et saute de côté vers le porteur.",
-  porte:"Le porteur, en fente latérale, le reçoit assis sur sa cuisse haute, une main au bassin, une au dos ; on pivote d’un quart de tour.",
-  sortie:"Le voltigeur glisse au sol en déroulant, le porteur l’accompagne jusqu’au tatami.",
-  secu:"Élan de 2 pas maximum. Le porteur a la cuisse horizontale avant le saut, pas après.",
+  entree:"Le voltigeur arrive de côté, 2 pas d’élan maximum. Le porteur l’attend debout, genoux fléchis.",
+  porte:"Il saute à cheval sur la hanche du porteur, bras autour des épaules. Le porteur le tient au dos et sous la cuisse, puis pivote d’un quart de tour.",
+  sortie:"Le porteur fléchit et le voltigeur repose un pied, puis l’autre.",
+  secu:"Gabarits proches, dos droit, ne pas tirer sur le cou. D’abord sans élan.",
   dyn:"Le quart de tour peut devenir une spirale vers le sol."},
  {id:"P7", nom:"Le sac", niv:2, nb:2, lev:["rire","emotion"],
   entree:"Dos à dos, le porteur se penche en avant en attrapant les bras du voltigeur en crochet.",
@@ -82,12 +82,12 @@ const PORTERS = [
   sortie:"Le porteur se redresse doucement : le voltigeur repose les pieds au sol derrière lui.",
   secu:"Le bassin du voltigeur au-dessus du bassin du porteur. Le porteur fléchit les genoux, il ne se cambre pas.",
   dyn:"Version rire : le porteur « oublie » qu’il porte quelqu’un et regarde sa montre."},
- {id:"P8", nom:"Roulade sur le dos", niv:2, nb:2, lev:["spectaculaire"],
-  entree:"Le porteur se penche, dos plat à hauteur de hanche, de profil au voltigeur.",
-  porte:"Le voltigeur pose les mains et l’épaule, puis roule en travers par-dessus le dos du porteur.",
-  sortie:"Il arrive debout de l’autre côté ; le porteur se relève dans le même temps.",
-  secu:"Apprendre d’abord sur P5 (table au sol). Le voltigeur roule sur l’omoplate, menton rentré.",
-  dyn:"Enchaîner deux roulades sur deux porteurs différents (trajet)."},
+ {id:"P8", nom:"Dos à dos debout", niv:2, nb:2, lev:["spectaculaire"],
+  entree:"Le porteur se penche, genoux fléchis, mains sur les cuisses. Le voltigeur s’assoit au bord de son bassin.",
+  porte:"Il roule dos contre dos, sans passer les jambes par-dessus la tête.",
+  sortie:"Il pose un pied, puis l’autre, de l’autre côté. Le porteur se redresse ensuite.",
+  secu:"P5 réussi des deux côtés avant d’essayer. Pareur côté arrivée.",
+  dyn:"Enchaîner deux passages sur deux porteurs différents (trajet)."},
  {id:"P9", nom:"L’envolée à trois", niv:2, nb:3, lev:["spectaculaire","emotion"],
   entree:"Deux porteurs de part et d’autre ; le voltigeur prend leurs avant-bras en crochet.",
   porte:"Il saute, les porteurs le soulèvent à hauteur de hanche (une main au crochet, une sous l’aisselle) et avancent de 3 pas.",
@@ -359,7 +359,7 @@ const SEANCES = [
    moins:"Cascade de gestes seulement, sans porter.", plus:"Canon à 3 départs différents.", schema:"proc:cascade,canon"},
   {titre:"La scène et le public", duree:15, cat:"Espace scénique", dispo:"Le groupe dans son espace, le jumeau n’intervient pas encore.",
    roles:"Tous dansent ; un regardeur côté public, qui change à chaque passage.",
-   deroul:["La phrase de S2 faite 3 fois : au fond, dos au public ; en avant-scène, de face ; sur une diagonale fond → avant-scène. Le regardeur dit laquelle est la plus forte et pourquoi.","Niveaux : un danseur au sol, un au niveau moyen, un porté en haut, en même temps, 3 s.","Trajet : P8 Roulade sur le dos ou P11 Le brancard en avançant sur la diagonale."],
+   deroul:["La phrase de S2 faite 3 fois : au fond, dos au public ; en avant-scène, de face ; sur une diagonale fond → avant-scène. Le regardeur dit laquelle est la plus forte et pourquoi.","Niveaux : un danseur au sol, un au niveau moyen, un porté en haut, en même temps, 3 s.","Trajet : P8 Dos à dos debout ou P11 Le brancard en avançant sur la diagonale."],
    crit:"Porters face ou de profil au public. On choisit où l’on est, on ne le subit pas.",
    reussite:"Le groupe choisit son espace (entrée, trajet, fin) et le justifie en une phrase.",
    moins:"Deux emplacements seulement : fond et avant-scène.", plus:"Les 3 niveaux pendant un déplacement.", schema:"scene:espace"},
@@ -1004,13 +1004,14 @@ PORTERS.push(
 );
 
 /* Où voir ces porters en photo et en vidéo (ressources académiques, consultées en ligne) */
+const VOIR_FILM = {P1:"Le contrepoids", P5:"Le dos à dos", P6:"Le câlin côté", P17:"La boule"}; // seuls porters présents dans le diaporama
 const VOIR = {
-  boguta:["Diaporama « Les portés en danse » (G. Boguta, académie de Rouen) : photos et vidéos au ralenti","http://www2.ac-lyon.fr/enseigne/eps/IMG/pptx/diaporamaportes.pptx"],
+  boguta:["Diaporama « Les portés en danse » (G. Boguta, académie de Rouen) : photos et vidéos au ralenti","https://eps.ac-normandie.fr/IMG/pptx/diaporamaportes.pptx"],
   normandie:["Construction de figures dynamiques (académie de Normandie)","https://eps.ac-normandie.fr/IMG/pdf/4_acrosport_construction_figures_dynamiques.pdf"]
 };
 SOURCES.splice(1, 0,
  ["Séance 1 d’acrosport en Seconde (Y. Dartois)","Échauffement à deux, renforcement, contrepoids, solos et duos horizontaux et verticaux, mini-spectacle aux quatre côtés ; planches de manuels incluses dans le document.",""],
- ["Les portés en danse, diaporama de G. Boguta (académie de Rouen)","Portés classés par niveaux, photos et vidéos en vitesse normale et au ralenti, critères et sécurité. Fichier PowerPoint d’environ 180 Mo.","http://www2.ac-lyon.fr/enseigne/eps/IMG/pptx/diaporamaportes.pptx"],
+ ["Les portés en danse, diaporama de G. Boguta (académie de Rouen)","19 portés à deux, classés par niveaux, avec vidéos en vitesse normale et au ralenti. Proches de nos fiches : P1 (« Le contrepoids »), P5 (« Le dos à dos »), P6 (« Le câlin côté ») et P17 (« La boule »). Fichier PowerPoint d’environ 180 Mo.","https://eps.ac-normandie.fr/IMG/pptx/diaporamaportes.pptx"],
  ["Construction de figures dynamiques, académie de Normandie","Saute-mouton, brouette, saut aidé, chaise à deux porteurs, franchissement… repris ici en version dansée (P18 à P22).","https://eps.ac-normandie.fr/IMG/pdf/4_acrosport_construction_figures_dynamiques.pdf"]
 );
 
@@ -1041,21 +1042,21 @@ const KINO = {
   {g:[{r:"p",x:26,y:62,t:-80,a:[0,-10,10,0],l:[70,95,115,95]}, {r:"v",x:47,y:62,t:-110,a:[40,170,50,160],l:[70,70,70,70]}], f:[[64,26,54,34]]},
   {g:[KST("p",28,{a:[-20,-40,-10,-30]}), KST("v",84,{t:-86,l:[70,95,110,95]})], f:[[66,14,86,14]]}),
  P5: KF(
-  {g:[{r:"p",x:70,y:79,t:180,a:[90,90,90,90],l:[90,0,90,0]}, KST("v",24,{t:-86,l:[70,95,110,95]})], f:[[32,14,46,20]]},
-  {g:[{r:"p",x:70,y:79,t:180,a:[90,90,90,90],l:[90,0,90,0]}, {r:"v",x:64,y:66,t:185,a:[-120,-100,-110,-90],l:[-60,60,-70,50]}], f:[[40,40,80,40]]},
-  {g:[{r:"p",x:52,y:80,t:-90,a:[95,90,85,90],l:[90,0,90,0]}, KST("v",100)]}),
+  {g:[{r:"p",x:70,y:79,t:180,a:[90,90,90,90],l:[90,0,90,0]}, {r:"v",x:76,y:66,t:-105,a:[60,30,110,80],l:[135,72,128,78]}]},
+  {g:[{r:"p",x:70,y:79,t:180,a:[90,90,90,90],l:[90,0,90,0]}, {r:"v",x:72,y:67,t:180,a:[-110,-150,-60,-20],l:[-75,15,35,82]}]},
+  {g:[{r:"p",x:90,y:79,t:180,a:[90,90,90,90],l:[90,0,90,0]}, {r:"v",x:44,y:79,t:180,a:[90,90,90,90],l:[90,0,90,0]}]}),
  P6: KF(
-  {g:[KST("v",26,{t:-80,a:[-30,-20,200,150],l:[60,110,125,80]}), {r:"p",x:72,y:74,t:-95,a:[150,170,140,160],l:[165,90,40,40]}], f:[[36,14,52,24]]},
-  {g:[{r:"p",x:72,y:74,t:-95,a:[190,170,150,160],l:[165,90,40,40]}, {r:"v",x:58,y:68,t:-100,a:[-10,10,200,190],l:[170,100,160,105]}]},
-  {g:[{r:"p",x:72,y:60,t:-112,a:[150,120,140,110],l:[95,90,80,95]}, {r:"v",x:38,y:94,t:-100,a:[60,80,120,100],l:[178,182,172,185]}]}),
+  {g:[KST("v",26,{t:-80,a:[-30,-20,200,150],l:[60,110,125,80]}), KST("p",84,{t:-92,a:[150,120,60,80],l:[105,75,75,105]})], f:[[36,14,54,22]]},
+  {g:[KST("p",70,{t:-88,a:[150,190,130,170],l:[105,75,75,105]}), {r:"v",x:56,y:48,t:-90,a:[-5,10,10,0],l:[5,85,15,65]}], f:[[44,8,92,8]]},
+  {g:[KST("p",76,{t:-94,a:[165,185,60,80],l:[105,75,75,105]}), KST("v",50,{t:-88,a:[-5,10,10,5],l:[92,90,60,125]})]}),
  P7: KF(
   {g:[KST("p",52,{t:-106,a:[-60,-40,-70,-50]}), KST("v",68,{t:-84,a:[-120,-140,-110,-130]})]},
   {g:[{r:"p",x:62,y:62,t:-168,a:[-150,-170,-160,-175],l:[100,85,70,95]}, {r:"v",x:66,y:52,t:-168,a:[200,180,190,170],l:[30,90,40,95]}], f:[[30,20,40,10]]},
   {g:[KST("p",44,{t:-92}), KMIR(KST("v",44,{t:-92}))]}),
  P8: KF(
-  {g:[{r:"p",x:72,y:56,t:180,a:[100,80,95,85],l:[95,90,85,90]}, KST("v",24,{t:-80,a:[-10,10,0,20]})]},
-  {g:[{r:"p",x:72,y:56,t:180,a:[100,80,95,85],l:[95,90,85,90]}, {r:"v",x:62,y:36,t:165,a:[100,120,90,110],l:[-100,30,-80,40]}], f:[[40,22,90,22]]},
-  {g:[KST("p",56), KST("v",100,{a:[-40,-60,-20,-40]})]}),
+  {g:[{r:"p",x:66,y:58,t:180,a:[60,10,65,15],l:[105,72,100,76]}, {r:"v",x:78,y:55,t:-100,a:[60,30,110,80],l:[100,88,80,92]}]},
+  {g:[{r:"p",x:70,y:58,t:180,a:[60,10,65,15],l:[105,72,100,76]}, {r:"v",x:74,y:46,t:180,a:[-110,-150,-60,-20],l:[-45,65,-30,75]}]},
+  {g:[{r:"p",x:92,y:58,t:180,a:[60,10,65,15],l:[105,72,100,76]}, KST("v",36,{a:[150,170,30,10],l:[92,90,55,115]}), KST("a",12,{a:[-10,-20,0,-10],l:[70,95,110,95]})]}),
  P9: KF(
   {g:[KST("p",20,{a:[-10,0,95,90]}), KST("v",60,{a:[180,180,0,0]}), KST("p",100,{a:[95,90,190,180]})]},
   {g:[{r:"p",x:22,y:62,t:-92,a:[-20,-30,-10,-30],l:[80,100,100,80]}, {r:"v",x:60,y:44,t:-90,a:[180,175,0,5],l:[110,70,70,110]}, {r:"p",x:98,y:62,t:-88,a:[200,210,190,210],l:[100,80,80,100]}], f:[[60,100,60,84]]},

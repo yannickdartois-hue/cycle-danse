@@ -265,17 +265,17 @@ VIEWS.seances = () => {
 };
 function porterFull(p){
   const n = NIVEAUX_P[p.niv];
-  const voir = [VOIR.boguta].concat(p.src === "normandie" ? [VOIR.normandie] : []);
+  const voir = (VOIR_FILM[p.id] ? [["« " + VOIR_FILM[p.id] + " », diaporama des portés de G. Boguta", VOIR.boguta[1]]] : []).concat(p.src === "normandie" ? [VOIR.normandie] : []);
   return `<article class="pcard" style="--c:${n.c}"><h4><span>${p.id} · ${esc(p.nom)}</span><span class="pill">${p.nb} élèves</span></h4>
   <div class="kino">${svgKino(p.id)}</div>
   <dl><dt>Entrée</dt><dd>${esc(p.entree)}</dd><dt>Porté</dt><dd>${esc(p.porte)}</dd><dt>Sortie</dt><dd>${esc(p.sortie)}</dd><dt>Variante</dt><dd>${esc(p.dyn)}</dd></dl>
-  <p class="secu">⚠ ${esc(p.secu)}</p><p class="small noprint"><b>Voir en photo ou en vidéo :</b> ${voir.map(v => `<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join(" · ")}</p><p class="small muted">Sert surtout : ${p.lev.map(l => LEVIERS.find(x => x.id === l).nom).join(", ")} · ${SEANCES.filter(s => s.porters.includes(p.id)).map(s => s.id).join(", ") || "banque"}</p></article>`;
+  <p class="secu">⚠ ${esc(p.secu)}</p>${voir.length ? `<p class="small noprint"><b>Voir en photo ou en vidéo :</b> ${voir.map(v => `<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join(" · ")}</p>` : ""}<p class="small muted">Sert surtout : ${p.lev.map(l => LEVIERS.find(x => x.id === l).nom).join(", ")} · ${SEANCES.filter(s => s.porters.includes(p.id)).map(s => s.id).join(", ") || "banque"}</p></article>`;
 }
 VIEWS.porters = () => {
   let h = `<h2>Répertoire des porters</h2>
   <p>22 porters en 4 niveaux, dont 5 figures dynamiques de l’académie de Normandie (P18 à P22) reprises en version dansée. Chacun a son kinogramme et est décrit comme en danse : une <b>entrée</b> en mouvement, un <b>porté</b>, une <b>sortie</b> qui relance. La figure d’acrosport tenue n’est qu’un cas particulier : l’arrêt sur image.</p>
   <p class="warnbox"><b>Niveau 4 :</b> seulement après validation du professeur, avec un pareur. Jamais au-dessus des épaules du porteur.</p>
-  <p class="small"><span style="color:#0e7490;font-weight:700">● porteur</span> · <span style="color:#a21caf;font-weight:700">● voltigeur</span> · <span style="color:#64748b;font-weight:700">● pareur</span>. Photos et vidéos : <a href="${esc(VOIR.boguta[1])}" target="_blank" rel="noopener">diaporama des portés de G. Boguta</a> (PowerPoint, environ 180 Mo, avec vidéos au ralenti) · <a href="${esc(VOIR.normandie[1])}" target="_blank" rel="noopener">figures dynamiques de Normandie</a>.</p>
+  <p class="small"><span style="color:#0e7490;font-weight:700">● porteur</span> · <span style="color:#a21caf;font-weight:700">● voltigeur</span> · <span style="color:#64748b;font-weight:700">● pareur</span>. Photos et vidéos : <a href="${esc(VOIR.boguta[1])}" target="_blank" rel="noopener">diaporama des portés de G. Boguta</a> (PowerPoint, environ 180 Mo, avec vidéos au ralenti ; seulement pour P1, P5, P6 et P17) · <a href="${esc(VOIR.normandie[1])}" target="_blank" rel="noopener">figures dynamiques de Normandie</a>.</p>
   <div class="actions noprint"><button class="btn ghost" type="button" data-print="porters">Imprimer le répertoire</button><a class="btn ghost" href="${PDF("porters")}">PDF</a></div>`;
   h += `<h3>Planches de figures (document de séance)</h3><div class="pcards">${["figures-a-deux-1","figures-a-deux-2","elements-dyn-1"].map(imgHTML).join("")}</div>`;
   [1,2,3,4].forEach(n => { h += `<h3 style="color:${NIVEAUX_P[n].c}">${esc(NIVEAUX_P[n].nom)}</h3><div class="pcards">${PORTERS.filter(p => p.niv === n).map(porterFull).join("")}</div>`; });
