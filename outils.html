@@ -336,7 +336,7 @@ VIEWS.porters = () => {
   return `<h2>Portés</h2>
   <p class="crit3"><b>Sécurité</b> personne n’a mal, dos droit, réception amortie · <b>Élévation</b> le voltigeur s’allège ou décolle · <b>Fluidité</b> ni à-coup ni blocage</p>
   <div class="chips">${chip("cycle", "Tout le cycle", !S, "ps")}${SEANCES.filter(s => s.porters.length).map(s => chip(s.id, s.id, S === s, "ps")).join("")}<i></i>${[1, 2, 3].map(n => chip(n, "Niveau " + n, filP.n === n, "pn")).join("")}</div>
-  <p class="small"><span style="color:#0e7490;font-weight:700">● porteur</span> · <span style="color:#a21caf;font-weight:700">● voltigeur</span> · <span style="color:#64748b;font-weight:700">● pareur</span></p>
+  <p class="small"><span style="color:#0e7490;font-weight:700">● porteur</span> · <span style="color:#a21caf;font-weight:700">● voltigeur</span> · <span style="color:#64748b;font-weight:700">● pareur</span> (dessins : t-shirt bleu = porteur, violet = voltigeur). Toucher un dessin pour l’agrandir.</p>
   ${vus.length ? G(vus) : `<p class="note">Aucun porté de ce niveau dans cette séance.</p>`}
   ${bloc("Pour varier : autres portés", plus)}
   ${bloc("À tester par le professeur", test, `<p class="warnbox">Portés sans source vérifiée, hors des séances. À essayer entre collègues, sur tapis et avec un pareur, avant de les proposer aux élèves.</p>`)}

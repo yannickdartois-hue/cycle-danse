@@ -1196,7 +1196,10 @@ function kinoFig(f){
   [[0,1],[2,3]].forEach(([u, b]) => { const k = pt(hip, f.l[u], KL.cuisse), p = pt(k, f.l[b], KL.tibia); o += seg(hip, k, 6.5) + seg(k, p, 5.5); });
   return o + `<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="${(6.5*s).toFixed(1)}" fill="${c}"/>`;
 }
+/* Portés dessinés (posture vérifiée) : l'image remplace le kinogramme partout, à l'écran et à l'impression */
+const IMG_P = {P5:"assis au bout du dos, basculer, rouler dos contre dos, finir en table", P6:"arriver, sauter à cheval sur la hanche, reposer les pieds", P17:"se placer à côté, porter groupé en tournant, reposer un pied"};
 function svgKino(id){
+  if(IMG_P[id]) return `<img class="kimg" src="img/portes/${id}.jpg" alt="${id}, en étapes : ${escD(IMG_P[id])}">`;
   const F = KINO[id]; if(!F) return "";
   const ordre = {p:0, a:1, v:2}, noms = ["Entrée","Porté","Sortie"];
   let s = `<svg viewBox="0 0 372 132" role="img" aria-label="Kinogramme ${escD(id)} : entrée, porté, sortie"><defs><marker id="kf-${id}" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1c2128"/></marker></defs>`;
@@ -1320,12 +1323,12 @@ SOURCES.splice(1, 0, ["Planches d’animations et « 20 commandements » de P. M
 /* 22/12/2026 (v1.68) : planches illustrées — agrandissement au toucher (hors ligne), et renvoi au PDF dans les fiches imprimées */
 if(typeof document !== "undefined") (function(){
   const st = document.createElement("style");
-  st.textContent = `.dz-pl img{cursor:zoom-in}.pl-imp{display:none}#printzone .dz-pl img,#printzone .pl-zoom{display:none}#printzone .pl-imp{display:inline}@media print{.dz-pl img,.pl-zoom{display:none}.pl-imp{display:inline}}
+  st.textContent = `.kimg{display:block;width:100%;height:auto;max-height:46vh;object-fit:contain;cursor:zoom-in}.dz-pl img{cursor:zoom-in}.pl-imp{display:none}#printzone .dz-pl img,#printzone .pl-zoom{display:none}#printzone .pl-imp{display:inline}@media print{.dz-pl img,.pl-zoom{display:none}.pl-imp{display:inline}}
   .pl-plein{position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}.pl-plein img{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto}
   .pl-plein button{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;min-height:56px;padding:0 22px;font:700 18px/1 Archivo,Arial,sans-serif;color:#fff;background:#12222b;border:0;border-radius:14px}`;
   document.head.appendChild(st);
   document.addEventListener("click", e => {
-    const i = e.target.closest && e.target.closest(".dz-pl img"); if(!i) return;
+    const i = e.target.closest && e.target.closest(".dz-pl img,.kimg"); if(!i) return;
     e.preventDefault(); e.stopPropagation();
     const d = document.createElement("div"); d.className = "pl-plein"; d.setAttribute("role","dialog"); d.setAttribute("aria-label", i.alt);
     const b = document.createElement("button"); b.type = "button"; b.textContent = "✕ Fermer";
