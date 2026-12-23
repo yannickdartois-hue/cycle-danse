@@ -61,6 +61,17 @@ details>summary::after{content:"▾";margin-left:auto;color:var(--muted);transit
 .fic>summary header{flex:1;margin:0}.fiche:has(.fic){padding:4px 14px}
 @media screen{:root{--t-s:15px}.chips .chip{font-size:16px!important}}
 .pcards:has(.det[open]){align-items:start}
+.elgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0}
+.elv{min-height:56px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 12px;font:700 16px "Atkinson",Arial,sans-serif;text-align:left;cursor:pointer}.elv small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.elv.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.elv.on small{color:inherit}.elv:disabled{opacity:.6;cursor:default}
+.obt{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}.obt p{margin:6px 0}.obl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}.obl>b{min-width:200px}.obl .deg{flex:1}
+.deg{display:flex;gap:6px}.deg button{flex:1;min-width:48px;min-height:48px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:4px 8px;font:700 17px "Atkinson",Arial,sans-serif;cursor:pointer}
+.deg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.ntc .deg button{font-weight:400;font-size:15px;line-height:1.25;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}.ntc .deg b{font-size:20px}
+.ldeg{margin:8px 0}.ldeg .lt{display:block;font-weight:700;margin-bottom:4px}.ldeg small{display:block;font-size:15px;color:var(--muted);margin-top:2px}.ob{display:block;font-size:15px}
+.nte{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.nteg{margin:0}.nteg header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px}.nteg.abs{background:var(--chip)}
+.nts td,.nts th{vertical-align:middle}.nts .tot{font-weight:800;font-size:18px}.nts .tot small{font-weight:400;font-size:15px;color:var(--warn)}
+@media (max-width:700px){.ntc .deg{flex-direction:column}.nts{display:block;overflow-x:auto}.obt{position:static}}
 .crit3{background:var(--accent-soft);border-radius:12px;padding:10px 14px}
 .pc2 h4{font-size:20px}.pc2 .meta{margin:6px 0 0}
 .btn:disabled{opacity:.45;cursor:default}
@@ -205,6 +216,8 @@ try{if(window.self!==window.top)document.documentElement.classList.add('outil')}
 <div class="timer noprint" id="timer" hidden><span id="tm-lab"></span><b id="tm-t">00:00</b><button class="btn mini ghost" id="tm-close" type="button">Arrêter</button></div>
 <script src="danse-donnees.js"></script>
 <script src="creation.js"></script>
+<script src="eps-coffre.js"></script>
+<script src="notes.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -400,23 +413,24 @@ function valeur(k, i){ if(i == null) return ""; return k === "theme" ? THEMES[i]
 let tirEt = (() => { const j = seaH ? +seaH - 1 : LS.get("danse2de_jour", -1); return j === 3 ? "S4" : j === 4 ? "S5" : j > 4 ? "tout" : "S2"; })();
 VIEWS.tirage = () => {
   const ET = ETAPES.filter(e => tirEt === "tout" || e[2] === tirEt);
-  const s = tirState(), cl = s.classes[s.cur] || (s.classes[s.cur] = {});
+  notState(); /* classes communes avec les notes */
+  const s = tirState(), cl = s.classes[s.cur] || (s.classes[s.cur] = {}), Cn = notLu().classes[s.cur] || {eleves:[]};
   const G = Array.from({length: s.nb}, (_, i) => "G" + (i + 1));
   const big = dernier && cl[dernier] ? `<div class="tir-big">${ETAPES.filter(e => cl[dernier][e[0]] != null).map(e => `<div><small>${dernier}${cl[dernier].nom ? " · " + esc(cl[dernier].nom) : ""} · ${e[1]}</small><b>${esc(valeur(e[0], cl[dernier][e[0]]))}</b>${e[0] === "theme" ? `<i>${esc(THEMES[cl[dernier].theme].arg)}</i>${pistesHTML(cl[dernier].theme)}` : ""}</div>`).join("")}</div>` : "";
   const ligne = g => { const x = cl[g] || {};
-    return `<tr><th><input aria-label="Nom du groupe ${g}" data-gnom="${g}" value="${esc(x.nom || "")}" placeholder="${g}" style="width:110px"></th>${ET.map(e => x[e[0]] == null
+    return `<tr><th><input aria-label="Nom du groupe ${g}" data-gnom="${g}" value="${esc(x.nom || "")}" placeholder="${g}" style="width:110px">${Cn.eleves.some(e => e.g === g) ? `<br><span class="small">${Cn.eleves.filter(e => e.g === g).map(e => esc(e.nom)).join("<br>")}</span>` : ""}${x.theme != null && !ET.some(e => e[0] === "theme") ? `<br><span class="small">Thème : <b>${esc(THEMES[x.theme].t)}</b></span>` : ""}</th>${ET.map(e => x[e[0]] == null
       ? `<td class="vide"><button class="btn mini ghost" type="button" data-tire="${g}|${e[0]}">Tirer</button></td>`
       : `<td>${esc(valeur(e[0], x[e[0]]))}${e[0] === "theme" ? `<br><span class="small muted">${esc(THEMES[x.theme].arg)} (focale suggérée : ${esc(LEVIERS.find(l => l.id === THEMES[x.theme].lev).nom)})</span>${pistesHTML(x.theme, true)}` : ""} <button class="rel noprint" type="button" title="Joker : relancer (une fois par groupe)" data-joker="${g}|${e[0]}" ${x.joker ? "disabled" : ""}>↻</button></td>`).join("")}<td>${x.joker ? "utilisé" : "disponible"}</td></tr>`; };
   return `<h2>Tirage au sort</h2>
   <div class="chips">${[["S2","S2 · Thème"],["S4","S4 · Procédé et effet"],["S5","S5 · Espace et porté"],["tout","Tout voir"]].map(x => `<button type="button" class="chip ${tirEt === x[0] ? "on" : ""}" data-te="${x[0]}" aria-pressed="${tirEt === x[0]}">${x[1]}</button>`).join("")}</div>
   <div class="form noprint"><label>Classe <select id="tir-cl">${Object.keys(s.classes).map(c => `<option ${c === s.cur ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
   <button class="btn ghost mini" type="button" id="tir-add">Nouvelle classe</button><button class="btn ghost mini" type="button" id="tir-ren">Renommer</button>
-  <label>Nombre de groupes <select id="tir-nb">${[5,6,7,8,9,10].map(n => `<option ${n === s.nb ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
+  <label>Nombre de groupes <select id="tir-nb">${[5,6,7,8,9,10,11,12].map(n => `<option ${n === s.nb ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
   <div class="actions noprint">${(tirEt === "tout" ? ["S2","S4","S5"] : [tirEt]).map(e => `<button class="btn" type="button" data-tous="${e}">🎲 Tirer ${e === "S2" ? "le thème" : e === "S4" ? "le procédé et l’effet" : "l’espace et le porté"} pour tous les groupes</button>`).join("")}</div>
   ${big}
   <table class="tab scroll tirtab"><tr><th>Groupe</th>${ET.map(e => `<th>${e[1]} <span class="small muted">${e[2]}</span></th>`).join("")}<th>Joker</th></tr>${G.map(ligne).join("")}</table>
   <div class="actions noprint"><button class="btn ghost" type="button" data-print="tirages">Imprimer les contrats</button><button class="btn ghost" type="button" id="tir-raz">Effacer cette classe</button></div>
-  <details class="sec" data-cle="tirage|regles"><summary>Les règles du tirage</summary><p>Fin de S2 : thème (les groupes y réfléchissent jusqu’à la S3 et choisissent les porters qui le racontent). S4 : procédé imposé tiré au sort, et focale dominante, celle qui sert le thème (↻ pour en changer). S5 : contrainte d’espace et porter imposé ; la contrainte de temps est facultative, pour les groupes en avance. S6 : plus aucun tirage. Deux groupes d’une même classe n’ont pas le même thème tant que la liste le permet. Un joker par groupe pour tout le cycle (↻). Les tirages restent sur cet appareil.</p></details>`;
+  <details class="sec" data-cle="tirage|regles"><summary>Les règles du tirage</summary><p>Fin de S2 : thème (les groupes y réfléchissent jusqu’à la S3 et choisissent les porters qui le racontent). S4 : procédé imposé tiré au sort, et focale dominante, celle qui sert le thème (↻ pour en changer). S5 : contrainte d’espace et porter imposé ; la contrainte de temps est facultative, pour les groupes en avance. S6 : plus aucun tirage. Deux groupes d’une même classe n’ont pas le même thème tant que la liste le permet. Un joker par groupe pour tout le cycle (↻) ; s’il change le thème, la focale suit le nouveau thème. Les tirages restent sur cet appareil.</p></details>`;
 };
 function contratHTML(g, x, cl){
   const v = k => x && x[k] != null ? esc(valeur(k, x[k])) : "……………………………";
@@ -487,56 +501,7 @@ VIEWS.eval = () => `<h2>Évaluation · /20</h2><p class="warnbox">Proposition à
   <h3>Grille de l’équipe d’origine : dimension artistique (Composer, 6 points)</h3><p class="small muted">Point de départ de la partie Composer ci-dessus, qui en modifie la ligne « procédés » et ajoute « Propos et effet lisibles ».</p>${imgHTML("grille-dimension-artistique")}
   <h3>Lien avec le cycle</h3><table class="tab scroll"><tr><th>Élément</th><th>Préparé en</th><th>Statut</th></tr>${EVAL.lien.map(l => `<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td>${/S4 à S6|S5 à S8/.test(l[1]) ? "à surveiller : peu de séances" : "ok"}</td></tr>`).join("")}</table>`;
 
-/* ---------- Notation (reste sur l'appareil) ---------- */
-const NK = "danse2de_notes";
-function notState(){ const s = LS.get(NK, null); return s && s.classes ? s : {cur:"Classe 1", classes:{"Classe 1":{eleves:[], grp:{}, el:{}}}}; }
-function notSave(s){ LS.set(NK, s); }
-const COMP = EVAL.afl1.filter(e => e.qui === "groupe"), INTERP = EVAL.afl1.filter(e => e.qui === "élève");
-const ptsDe = L => L.reduce((a, e) => a + e.pts, 0);
-/* une note saisie avec l'ancien barème ne dépasse jamais le nouveau maximum de la ligne */
-const borne = (v, e) => Math.min(+v || 0, e.pts);
-const VALS = e => e.rep.map(r => parseFloat((r.match(/(\d+(?:,\d+)?)\s*$/) || [0, "0"])[1].replace(",", ".")));
-function optDeg(e, v, attr){ const vs = [...new Set([].concat(...e.rep.map(r => (r.match(/(\d+(?:,\d+)?)/g) || []).map(x => parseFloat(x.replace(",", "."))))))].filter(x => x <= e.pts).sort((a, b) => a - b);
-  return `<select ${attr}><option value="">—</option>${vs.map(x => `<option value="${x}" ${+v === x && v !== "" && v != null ? "selected" : ""}>${String(x).replace(".", ",")}</option>`).join("")}</select>`; }
-function optAfl(a, v, attr){ return `<select ${attr}><option value="">—</option>${a.deg.map(d => `<option value="${d[1]}" ${v !== "" && v != null && +v === d[1] ? "selected" : ""}>${esc(d[0])} ${String(d[1]).replace(".", ",")}</option>`).join("")}</select>`; }
-function noteEleve(c, e){
-  const g = c.grp[e.g] || {}, x = c.el[e.nom] || {};
-  const comp = COMP.reduce((a, k, i) => a + borne(g["c" + i], k), 0);
-  const p = n => INTERP.reduce((a, k, i) => a + borne(x[n + i], k), 0);
-  const interp = Math.max(p("a"), p("b"));
-  const tot = comp + interp + (+x.afl2 || 0) + (+x.afl3 || 0);
-  return {comp, interp, tot};
-}
-VIEWS.notation = () => {
-  const s = notState(), c = s.classes[s.cur] || (s.classes[s.cur] = {eleves:[], grp:{}, el:{}});
-  const groupes = [...new Set(c.eleves.map(e => e.g).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", {numeric:true}));
-  const gtab = groupes.length ? `<h3>Composer · note du groupe (S8)</h3><table class="tab scroll nt"><tr><th>Groupe</th>${COMP.map(e => `<th>${esc(e.el.replace("Composer · ", ""))} /${e.pts}</th>`).join("")}<th>Total /${ptsDe(COMP)}</th></tr>${groupes.map(g => { const v = c.grp[g] || {}; return `<tr><td>${esc(g)}</td>${COMP.map((e, i) => `<td>${optDeg(e, v["c" + i], `data-ng="${esc(g)}|c${i}"`)}</td>`).join("")}<td class="tot">${String(COMP.reduce((a, e, i) => a + borne(v["c" + i], e), 0)).replace(".", ",")}</td></tr>`; }).join("")}</table>` : "";
-  const etab = c.eleves.length ? `<h3>Interpréter (meilleur des deux passages), AFL2, AFL3</h3><table class="tab scroll nt"><tr><th>Élève</th><th>Groupe</th>${INTERP.map(e => `<th>S7 · ${esc(e.el.replace("Interpréter · ", ""))}</th>`).join("")}${INTERP.map(e => `<th>S8 · ${esc(e.el.replace("Interpréter · ", ""))}</th>`).join("")}<th>AFL2</th><th>AFL3</th><th>/20</th></tr>
-    ${c.eleves.map((e, k) => { const x = c.el[e.nom] || {}, n = noteEleve(c, e); return `<tr><td>${esc(e.nom)}</td><td><select data-eg="${k}">${["", ...Array.from({length:10}, (_, i) => "G" + (i + 1))].map(g => `<option ${g === e.g ? "selected" : ""}>${g}</option>`).join("")}</select></td>${INTERP.map((q, i) => `<td>${optDeg(q, x["a" + i], `data-ne="${k}|a${i}"`)}</td>`).join("")}${INTERP.map((q, i) => `<td>${optDeg(q, x["b" + i], `data-ne="${k}|b${i}"`)}</td>`).join("")}<td>${optAfl(EVAL.afl2, x.afl2, `data-ne="${k}|afl2"`)}</td><td>${optAfl(EVAL.afl3, x.afl3, `data-ne="${k}|afl3"`)}</td><td class="tot">${String(Math.round(n.tot * 4) / 4).replace(".", ",")}</td></tr>`; }).join("")}</table>` : "";
-  return `<h2>Saisie des notes</h2><p>Les noms et les notes restent sur cet appareil (rien n’est envoyé en ligne). Importer la liste de la classe depuis Pronote (export .csv ou liste collée), répartir les élèves en groupes, puis saisir les degrés. L’export CSV est prêt pour Pronote.</p>
-  <div class="form noprint"><label>Classe <select id="nt-cl">${Object.keys(s.classes).map(k => `<option ${k === s.cur ? "selected" : ""}>${esc(k)}</option>`).join("")}</select></label><button class="btn ghost mini" type="button" id="nt-add">Nouvelle classe</button>
-  <label>Fichier Pronote (.csv, .txt) <input type="file" id="nt-file" accept=".csv,.txt,text/csv,text/plain"></label></div>
-  <details class="noprint"><summary>Coller une liste (un élève par ligne)</summary><textarea id="nt-paste" placeholder="NOM Prénom"></textarea><button class="btn mini" type="button" id="nt-pasteok">Ajouter ces élèves</button></details>
-  ${c.eleves.length ? "" : `<p class="note">Aucun élève pour cette classe.</p>`}
-  ${gtab}${etab}
-  <div class="actions noprint"><button class="btn" type="button" id="nt-csv" ${c.eleves.length ? "" : "disabled"}>Exporter en CSV</button><button class="btn ghost" type="button" id="nt-raz">Effacer cette classe</button></div>`;
-};
-function importNoms(txt){
-  const lignes = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-  const sep = lignes.length && /;/.test(lignes[0]) ? ";" : (/\t/.test(lignes[0] || "") ? "\t" : (/,/.test(lignes[0] || "") ? "," : null));
-  let noms = lignes.map(l => { if(!sep) return l; const c = l.split(sep).map(x => x.replace(/^"|"$/g, "").trim()); return c.length > 1 && c[1] && !/\d/.test(c[1]) && c[0].toUpperCase() === c[0] ? c[0] + " " + c[1] : c[0]; });
-  noms = noms.filter(n => n && !/^(nom|élève|eleve)\b/i.test(n));
-  const s = notState(), c = s.classes[s.cur];
-  noms.forEach(n => { if(!c.eleves.some(e => e.nom === n)) c.eleves.push({nom:n, g:""}); });
-  notSave(s); render();
-}
-function exportCSV(){
-  const s = notState(), c = s.classes[s.cur];
-  const L = [["Élève","Groupe","Composer /" + ptsDe(COMP),"Interpréter /" + ptsDe(INTERP),"AFL2 /4","AFL3 /4","Note /20"].join(";")];
-  c.eleves.forEach(e => { const x = c.el[e.nom] || {}, n = noteEleve(c, e); L.push([e.nom, e.g, n.comp, n.interp, x.afl2 || "", x.afl3 || "", Math.round(n.tot * 4) / 4].map(v => String(v).replace(".", ",")).join(";")); });
-  const b = new Blob(["﻿" + L.join("\n")], {type:"text/csv;charset=utf-8"});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `danse-2de-${s.cur.replace(/\W+/g, "-")}.csv`; document.body.appendChild(a); a.click(); a.remove();
-}
+Object.assign(VIEWS, NOTE_VIEWS); /* classe, observations, passages, notes : notes.js */
 VIEWS.sources = () => `<h2>Repères et sources</h2>
   <p>Les procédés, les règles de sécurité et le format de la chorégraphie s’appuient sur les documents ci-dessous. Trois des liens fournis (P. Messin, Dijon, bjerome) n’ont pas pu être lus automatiquement : ils sont listés pour être consultés directement.</p>
   <table class="tab scroll"><tr><th>Document</th><th>Ce qu’on en a retenu</th></tr>${SOURCES.map(s => `<tr><td>${s[2] ? `<a href="${esc(s[2])}">${esc(s[0])}</a>` : esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table>
@@ -547,7 +512,7 @@ const MENU = [
   ["Séances", [["seances","Les 8 séances"],["echauff","Échauffements"],["banque","Situations de rechange"],["diff","Adapter au groupe"]]],
   ["Portés", [["porters","Portés du cycle"]]],
   ["Créer", [["tirage","Tirage au sort"],["procedes","Procédés"],["leviers","Effets sur le public"],["cartes","Cartes à piocher"],["parametres","Transformer un geste"],["oeuvres","Partir d’une œuvre"]]],
-  ["Évaluer", [["eval","Grille sur 20"],["notation","Saisir les notes"],["passages","Organiser les passages"],["miroir","Miroir vidéo"]]],
+  ["Évaluer", [["notation","Groupe qui passe"],["observer","Observer"],["synthese","Notes et export"],["classe","Classe et groupes"],["eval","Grille"],["passages","Passages"],["miroir","Miroir"]]],
   ["Préparer", [["accueil","Vue d’ensemble et PDF"],["securite","Sécurité"],["figdyn","Figures d’acrosport"],["sources","Sources"]]]
 ];
 const TABS = MENU.flatMap(m => m[1]);
@@ -596,32 +561,20 @@ document.addEventListener("click", e => {
   if(b.classList.contains("tlb")){ startTimer(+b.dataset.min, b.dataset.lab); return; }
   if(b.id === "tm-close"){ stopTimer(); return; }
   /* tirage */
-  if(b.dataset.tire || b.dataset.joker || b.dataset.tous || b.id === "tir-add" || b.id === "tir-ren" || b.id === "tir-raz"){
+  if(b.dataset.tire || b.dataset.joker || b.dataset.tous || b.id === "tir-raz"){
     const s = tirState(), cl = s.classes[s.cur] || (s.classes[s.cur] = {});
     if(b.dataset.tire){ const [g, k] = b.dataset.tire.split("|"); tirer(cl, g, k); dernier = g; }
-    else if(b.dataset.joker){ const [g, k] = b.dataset.joker.split("|"); if(cl[g] && !cl[g].joker && confirm(`Utiliser le joker de ${g} pour relancer « ${ETAPES.find(x => x[0] === k)[1]} » ? Il ne servira plus.`)){ tirer(cl, g, k); cl[g].joker = true; dernier = g; } }
+    else if(b.dataset.joker){ const [g, k] = b.dataset.joker.split("|"); if(cl[g] && !cl[g].joker && confirm(`Utiliser le joker de ${g} pour relancer « ${ETAPES.find(x => x[0] === k)[1]} » ? Il ne servira plus.`)){ tirer(cl, g, k); if(k === "theme" && cl[g].levier != null){ delete cl[g].levFixe; tirer(cl, g, "levier"); } cl[g].joker = true; dernier = g; } }
     else if(b.dataset.tous){ for(let i = 1; i <= s.nb; i++){ const g = "G" + i; ETAPES.filter(x => x[2] === b.dataset.tous).forEach(x => { if(!(cl[g] && cl[g][x[0]] != null)) tirer(cl, g, x[0]); }); } dernier = null; }
-    else if(b.id === "tir-add"){ const n = prompt("Nom de la classe (ex. 2de 4) :"); if(n && !s.classes[n]){ s.classes[n] = {}; s.cur = n; } }
-    else if(b.id === "tir-ren"){ const n = prompt("Nouveau nom :", s.cur); if(n && n !== s.cur && !s.classes[n]){ s.classes[n] = s.classes[s.cur]; delete s.classes[s.cur]; s.cur = n; } }
     else if(b.id === "tir-raz"){ if(confirm("Effacer tous les tirages de " + s.cur + " ?")) s.classes[s.cur] = {}; dernier = null; }
     tirSave(s); render(); return;
   }
-  /* notes */
-  if(b.id === "nt-add"){ const s = notState(), n = prompt("Nom de la classe :"); if(n && !s.classes[n]){ s.classes[n] = {eleves:[], grp:{}, el:{}}; s.cur = n; notSave(s); render(); } return; }
-  if(b.id === "nt-pasteok"){ importNoms($("#nt-paste").value); return; }
-  if(b.id === "nt-csv"){ exportCSV(); return; }
-  if(b.id === "nt-raz"){ const s = notState(); if(confirm("Effacer les élèves et les notes de " + s.cur + " ?")){ s.classes[s.cur] = {eleves:[], grp:{}, el:{}}; notSave(s); render(); } return; }
 });
 document.addEventListener("change", e => {
   const t = e.target;
-  if(t.id === "tir-cl"){ const s = tirState(); s.cur = t.value; tirSave(s); dernier = null; render(); }
+  if(t.id === "tir-cl"){ dernier = null; }
   else if(t.id === "tir-nb"){ const s = tirState(); s.nb = +t.value; tirSave(s); render(); }
   else if(t.dataset.gnom){ const s = tirState(), cl = s.classes[s.cur]; (cl[t.dataset.gnom] = cl[t.dataset.gnom] || {}).nom = t.value.trim(); tirSave(s); }
-  else if(t.id === "nt-cl"){ const s = notState(); s.cur = t.value; notSave(s); render(); }
-  else if(t.id === "nt-file" && t.files[0]){ const r = new FileReader(); r.onload = () => importNoms(String(r.result)); r.readAsText(t.files[0], "utf-8"); }
-  else if(t.dataset.ng){ const s = notState(), c = s.classes[s.cur], [g, k] = t.dataset.ng.split("|"); (c.grp[g] = c.grp[g] || {})[k] = t.value; notSave(s); render(); }
-  else if(t.dataset.ne){ const s = notState(), c = s.classes[s.cur], [i, k] = t.dataset.ne.split("|"), nom = c.eleves[+i].nom; (c.el[nom] = c.el[nom] || {})[k] = t.value; notSave(s); render(); }
-  else if(t.dataset.eg !== undefined){ const s = notState(), c = s.classes[s.cur]; c.eleves[+t.dataset.eg].g = t.value; notSave(s); render(); }
 });
 
 /* ---------- Minuteur ---------- */
