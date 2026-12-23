@@ -1197,7 +1197,7 @@ function kinoFig(f){
   return o + `<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="${(6.5*s).toFixed(1)}" fill="${c}"/>`;
 }
 /* Portés dessinés (posture vérifiée) : l'image remplace le kinogramme partout, à l'écran et à l'impression */
-const IMG_P = {P5:"assis au bout du dos, basculer, rouler dos contre dos, finir en table", P6:"arriver, sauter à cheval sur la hanche, reposer les pieds", P17:"se placer à côté, porter groupé en tournant, reposer un pied"};
+const IMG_P = {P23:"course de face, saut mains sur les épaules, porté droit serré sous le bassin avec un demi-tour, pose genoux fléchis", P5:"assis au bout du dos, basculer, rouler dos contre dos, finir en table", P6:"arriver, sauter à cheval sur la hanche, reposer les pieds", P17:"se placer à côté, porter groupé en tournant, reposer un pied"};
 function svgKino(id){
   if(IMG_P[id]) return `<img class="kimg" src="img/portes/${id}.jpg" alt="${id}, en étapes : ${escD(IMG_P[id])}">`;
   const F = KINO[id]; if(!F) return "";
