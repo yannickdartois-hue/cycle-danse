@@ -65,7 +65,7 @@ const PORTERS = [
   secu:"Le porteur est à 30 cm, les mains déjà levées. On commence à 20°, on ne dépasse jamais 45°.",
   dyn:"Effet danger : le porteur joue l’inattention avant la chute (visage vers le public), mains déjà levées, pieds fixes. Dès que le voltigeur bascule, il le regarde (seulement à 20°)."},
  {id:"P5", nom:"Le dos à dos roulé", niv:1, nb:2, lev:["spectaculaire","rire"],
-  entree:"Le porteur se met à quatre pattes (la table). Le voltigeur s’assoit à côté de son bassin.",
+  entree:"Le porteur se met à quatre pattes (la table). Le voltigeur s’assoit de côté sur son bassin, les deux jambes derrière lui.",
   porte:"Il bascule en arrière et roule dos contre dos, têtes du même côté.",
   sortie:"Il arrive à quatre pattes de l’autre côté et devient la table. On inverse.",
   secu:"Table gainée, mains sous les épaules. S’asseoir sur le bassin, jamais au creux des reins. Ne pas appuyer sur la nuque ni la tête du porteur.",
@@ -137,9 +137,9 @@ const PORTERS = [
   secu:"Validation du professeur. Trois porteurs + un pareur. Jamais plus haut que la poitrine.",
   dyn:"L’ange « vole » d’un groupe à l’autre en se faisant passer (réservé aux groupes de 5)."},
  {id:"P17", nom:"Le tourbillon", niv:2, nb:2, lev:["spectaculaire","danger"],
-  entree:"Le voltigeur saute dans les bras du porteur (berceau) après un pas.",
+  entree:"Côte à côte, le voltigeur passe un bras sur les épaules du porteur, qui fléchit et le prend sous les genoux et dans le dos.",
   porte:"Le porteur pivote sur lui-même, un tour au maximum.",
-  sortie:"Le voltigeur repose les pieds pendant la rotation et le duo continue en tournant.",
+  sortie:"Le porteur s’arrête, fléchit, et le voltigeur repose un pied, puis l’autre. Le duo repart en tournant.",
   secu:"D’abord sans tourner, puis un seul tour, sans accélérer. Porteur plus grand et plus lourd que le voltigeur.",
   dyn:"Le tour peut se transposer au sol (spirale descendante)."}
 ];
