@@ -41,10 +41,10 @@ const NIVEAUX_P = {
 };
 const PORTERS = [
  {id:"P1", nom:"Contrepoids face à face", niv:1, nb:2, lev:["emotion","danger"],
-  entree:"On marche l’un vers l’autre et on se saisit en crochet au passage, sans s’arrêter.",
+  entree:"On marche l’un vers l’autre et on se saisit aux poignets au passage, sans s’arrêter.",
   porte:"Pieds contre pieds, on s’éloigne bras tendus jusqu’à ce que le poids de chacun tienne l’autre ; on descend accroupis ensemble, on remonte.",
   sortie:"Lâcher annoncé (« 3, 2, 1 ») et chacun part en roulade arrière ou en tournant.",
-  secu:"Prise en crochet. Lâcher seulement accroupis, jamais debout bras tendus.",
+  secu:"Prise poignet contre poignet. Lâcher seulement accroupis, jamais debout bras tendus.",
   dyn:"Version dansée : tourner ensemble en contrepoids (toupie) avant de descendre."},
  {id:"P2", nom:"Dos à dos", niv:1, nb:2, lev:["rire","emotion"],
   entree:"On recule l’un vers l’autre sans se voir jusqu’au contact des dos.",
