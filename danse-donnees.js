@@ -317,7 +317,7 @@ const SEANCES = [
    crit:"P5 : on s’assoit sur le bassin de la table, jamais au creux des reins. Porter à 3 : les porteurs prennent à la même hauteur, le voltigeur reste gainé.",
    reussite:"Chaque élève réussit P5 dans les deux rôles ; chaque groupe réussit un porter à 3 avec chaque élève voltigeur au moins une fois.",
    moins:"P5 sans rouler : on s’allonge dos contre dos et on revient ; P10 à 20°.", plus:"P5 deux fois de suite, en changeant de rôle ; roue à 2 ou à 3 en cascade, juste avant le porter.", schema:"porters:P3,P5,P9,P10"},
-  {titre:"La phrase de 16 temps : du geste quotidien au geste dansé", duree:14, cat:"Procédés de composition", dispo:"Le groupe entier, le côté public marqué. Outil : onglet Paramètres › geste quotidien.",
+  {titre:"La phrase de 16 temps : du geste quotidien au geste dansé", duree:14, cat:"Procédés de composition", dispo:"Le groupe entier, le côté public marqué. Outil : Outils › Créer › Transformer un geste.",
    roles:"Tous dansent. Chacun à son tour sort une minute, se met côté public et dit : unisson réussi ou pas, cascade lisible ou pas.",
    deroul:["Chacun choisit un geste de tous les jours (se coiffer, fermer son sac, regarder l’heure…) et le transforme en changeant deux choses : plus grand ou plus petit, plus lent ou plus rapide, au sol, avec une autre partie du corps (3 min).","Le groupe garde 4 gestes de 4 temps et les enchaîne : c’est la phrase de 16 temps du groupe. La noter sur la fiche projet, elle resservira en S3 (5 min).","Unisson : toute la phrase, exactement en même temps, même direction, même vitesse (3 min).","Cascade : un geste de la phrase passe d’un danseur à l’autre, chacun part quand le voisin a fini (3 min)."],
    crit:"Chaque geste est transformé : on ne mime pas. Unisson : même départ, même vitesse, même fin. Cascade : chacun attend son tour, décalage régulier.",
@@ -895,7 +895,7 @@ const PLANCHES = {
   "echauffement-banc-2":"Échauffement à deux (exercices 8 à 12) et appuis faciaux.",
   "grille-dimension-artistique":"Grille de l’équipe EPS du lycée Pompidou : dimension artistique en acrosport Seconde, 6 points."
 };
-function imgHTML(n){ if(!PLANCHES[n]) return ""; const pl = /^(figures-a-deux|elements-dyn-)/.test(n); return `<figure class="dz dz-img${pl ? " dz-pl" : ""}"><img src="img/${n}.jpg" alt="${escD(PLANCHES[n])}" loading="lazy"><figcaption class="cap">${escD(PLANCHES[n])}${/^(figures-a-deux|elements-dyn-)/.test(n) ? "" : " Planche du document de séance du professeur."}${pl ? `<b class="pl-zoom"> Toucher pour agrandir.</b><b class="pl-imp"> Planche à imprimer à part (PDF A4, voir Accueil › Documents à imprimer).</b>` : ""}</figcaption></figure>`; }
+function imgHTML(n){ if(!PLANCHES[n]) return ""; const pl = /^(figures-a-deux|elements-dyn-)/.test(n); return `<figure class="dz dz-img${pl ? " dz-pl" : ""}"><img src="img/${n}.jpg" alt="${escD(PLANCHES[n])}" loading="lazy"><figcaption class="cap">${escD(PLANCHES[n])}${/^(figures-a-deux|elements-dyn-)/.test(n) ? "" : " Planche du document de séance du professeur."}${pl ? `<b class="pl-zoom"> Toucher pour agrandir.</b><b class="pl-imp"> Planche à imprimer à part (PDF A4, voir Préparer › Documents à imprimer).</b>` : ""}</figcaption></figure>`; }
 function schema(spec){
   if(!spec) return "";
   const i = spec.indexOf(":"), t = i < 0 ? spec : spec.slice(0, i), a = i < 0 ? "" : spec.slice(i + 1);

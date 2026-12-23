@@ -32,10 +32,14 @@ header.top h1{margin:0;font:800 22px/1.15 "Archivo","Arial Narrow",Arial,sans-se
 header.top p{margin:6px 0 0;color:var(--muted);font-size:max(14px,var(--fs-min,15px))}
 .appicon{width:40px;height:40px;border-radius:9px;margin:0 10px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.25);flex:none}
 .cbtn{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);border-radius:10px;padding:6px 14px;font-weight:700;text-decoration:none;font-size:15px}
-nav#nav{max-width:1100px;margin:12px auto 0;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}
+nav#nav{max-width:1100px;margin:12px auto 0;padding:0 16px 10px;border-bottom:1px solid var(--line)}
+nav#nav .n1{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}nav#nav .n2{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:8px}
 nav#nav button{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:8px 12px;font:600 15px "Atkinson",Arial,sans-serif;min-height:44px;cursor:pointer}
-nav#nav button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-@media (max-width:700px){nav#nav{flex-wrap:nowrap;overflow-x:auto}nav#nav button{flex:none}}
+nav#nav .n1 button{min-height:56px;font:800 19px "Archivo",Arial,sans-serif;padding:6px}
+nav#nav .n2 button{border-color:transparent;background:transparent;font-size:16px;min-height:48px;border-radius:0;border-bottom:3px solid transparent}
+nav#nav .n2 button.on{background:transparent;color:var(--accent);border-color:transparent;border-bottom-color:var(--accent)}
+nav#nav .n1 button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+@media (max-width:700px){nav#nav .n1{gap:4px}nav#nav .n1 button{font-size:15px;padding:4px 2px}nav#nav .n2{flex-wrap:nowrap;overflow-x:auto}nav#nav .n2 button{flex:none}}
 main{max-width:1100px;margin:0 auto;padding:16px}
 h2{font:800 clamp(26px,3.6vw,34px)/1.08 "Archivo","Arial Narrow",Arial,sans-serif;margin:8px 0 10px;text-wrap:balance}
 h3{font:800 21px/1.15 "Archivo","Arial Narrow",Arial,sans-serif;margin:22px 0 8px}
@@ -44,7 +48,21 @@ a{color:var(--accent)}
 .small{font-size:max(14px,var(--fs-min,15px))}.muted{color:var(--muted)}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:8px 14px;border-radius:10px;font:700 15px "Atkinson",Arial,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:var(--surface);border-color:var(--line);color:var(--fg)}
-.btn.mini{min-height:36px;padding:4px 10px;font-size:14px}
+.btn.mini{min-height:44px;padding:4px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}.chips i{width:1px;height:32px;background:var(--line)}
+.chip{min-height:48px;min-width:56px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;font:700 16px "Atkinson",Arial,sans-serif;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;font-weight:700}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .15s}details[open]>summary::after{transform:rotate(180deg)}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 14px;margin:10px 0}.sec[open]{padding-bottom:12px}
+.sec>summary{font:800 19px "Archivo",Arial,sans-serif;min-height:56px}
+.det{margin-top:4px}.det>summary{color:var(--accent)}
+.fic>summary header{flex:1;margin:0}.fiche:has(.fic){padding:4px 14px}
+@media screen{:root{--t-s:15px}.chips .chip{font-size:16px!important}}
+.pcards:has(.det[open]){align-items:start}
+.crit3{background:var(--accent-soft);border-radius:12px;padding:10px 14px}
+.pc2 h4{font-size:20px}.pc2 .meta{margin:6px 0 0}
 .btn:disabled{opacity:.45;cursor:default}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .pill{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:max(13px,var(--fs-min,15px));margin:0 4px 4px 0}
@@ -255,7 +273,8 @@ VIEWS.accueil = () => {
   <div class="actions"><a class="btn" href="${PDF("cycle-complet")}">Cycle complet (PDF)</a><button class="btn ghost" type="button" data-print="cycle">Imprimer le cycle</button><button class="btn ghost" type="button" data-tab="tirage">Tirage au sort</button></div></section>
   <div class="agrid">${cards}</div>
   <h3>Documents à imprimer</h3>
-  <div class="dlist">${[["Répertoire des porters","porters"],["Procédés de composition","procedes"],["Fiche projet de groupe","projet"],["Fiche spectateur-lecteur","spectateur"],["Échauffement autonome","echauffement"],["Règles de sécurité","securite"],["Grille d’évaluation","evaluation"],["Contrats tirés au sort","tirages"],["Banque de situations","banque"],["Figures dynamiques (code A à D)","figdyn"]].map(d => `<span><button class="btn ghost mini" type="button" data-print="${d[1]}">${d[0]}</button> <a class="small" href="${PDF(d[1])}">PDF</a></span>`).join("")}${[["Figures à deux et à trois (planche illustrée)","figures-deux-trois"],["Éléments dynamiques (page 2 : sur validation)","elements-dynamiques"]].map(d => `<span><a class="btn ghost mini" href="${PDF(d[1])}">${d[0]}</a></span>`).join("")}</div>`;
+  <div class="dlist">${[["Répertoire des porters","porters"],["Procédés de composition","procedes"],["Fiche projet de groupe","projet"],["Fiche spectateur-lecteur","spectateur"],["Échauffement autonome","echauffement"],["Règles de sécurité","securite"],["Grille d’évaluation","evaluation"],["Contrats tirés au sort","tirages"],["Banque de situations","banque"],["Figures dynamiques (code A à D)","figdyn"]].map(d => `<span><button class="btn ghost mini" type="button" data-print="${d[1]}">${d[0]}</button> <a class="small" href="${PDF(d[1])}">PDF</a></span>`).join("")}${[["Figures à deux et à trois (planche illustrée)","figures-deux-trois"],["Éléments dynamiques (page 2 : sur validation)","elements-dynamiques"]].map(d => `<span><a class="btn ghost mini" href="${PDF(d[1])}">${d[0]}</a></span>`).join("")}</div>
+  <p class="small muted" style="margin-top:22px">Ancienne présentation en 19 onglets : <a href="outils-old.html">ouvrir</a>.</p>`;
 };
 VIEWS.seances = () => {
   const btns = SEANCES.map((S, i) => { const st = statut(i); return `<button type="button" class="sbtn ${i === curSeance ? "on" : ""} st-${st[0]}" data-s="${i}"><b>${S.id}</b><small>${esc(S.titre.split(/ : | — |,/)[0])}</small></button>`; }).join("");
@@ -271,7 +290,7 @@ function porterFull(p){
   <dl><dt>Entrée</dt><dd>${esc(p.entree)}</dd><dt>Porté</dt><dd>${esc(p.porte)}</dd><dt>Sortie</dt><dd>${esc(p.sortie)}</dd><dt>Variante</dt><dd>${esc(p.dyn)}</dd></dl>
   <p class="secu">⚠ ${esc(p.secu)}</p>${voir.length ? `<p class="small noprint"><b>Source, photo ou vidéo :</b> ${voir.map(v => `<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join(" · ")}</p>` : ""}<p class="small muted">Sert surtout : ${p.lev.map(l => LEVIERS.find(x => x.id === l).nom).join(", ")} · ${SEANCES.filter(s => s.porters.includes(p.id)).map(s => s.id).join(", ") || "banque"}</p></article>`;
 }
-VIEWS.porters = () => {
+const portersImprime = () => {
   let h = `<h2>Répertoire des porters</h2>
   <p>${PORTERS.filter(p => !p.test).length} porters, dont des porters de danse (P3, P6, P23 à P27) et 5 figures dynamiques de l’académie de Normandie (P18 à P22) reprises en version dansée. Chacun a son kinogramme et est décrit comme en danse : une <b>entrée</b> en mouvement, un <b>porté</b>, une <b>sortie</b> qui relance. La figure d’acrosport tenue n’est qu’un cas particulier : l’arrêt sur image.</p>
   <p class="warnbox"><b>Trois critères pour tous les porters</b> (d’après le diaporama de l’académie de Rouen) : <b>sécurité</b> (personne n’a mal, dos du porteur droit, réception amortie) · <b>élévation</b> (le voltigeur s’allège ou décolle) · <b>fluidité</b> (ni à-coup ni blocage). Jamais au-dessus des épaules du porteur.</p>
@@ -282,6 +301,33 @@ VIEWS.porters = () => {
   h += `<h3 style="color:#b91c1c">À tester par le professeur</h3><p class="warnbox">Porters sans source vérifiée : hors des séances et des thèmes. À essayer entre collègues, sur tapis et avec un pareur, avant de les proposer aux élèves.</p><div class="pcards">${PORTERS.filter(p => p.test).map(porterFull).join("")}</div>`;
   h += `<h3>Liens avec les figures dynamiques d’acrosport</h3><p>Les montages et démontages dynamiques de l’acrosport (entrer dans la figure en mouvement, en sortir par une roulade ou un saut) sont exactement le passage du porter tenu au porter dansé. Les kinogrammes de P. Messin et la page du blog bjerome (onglet Sources) donnent d’autres figures : on les fait entrer dans ce répertoire en écrivant leur entrée et leur sortie.</p>`;
   return h;
+};
+/* Écran : une image, un titre, une ligne de sécurité ; le reste s'ouvre au toucher */
+const seaH = (location.hash.match(/-S(\d)/) || [])[1];
+const filP = {s: (() => { const j = seaH ? +seaH - 1 : LS.get("danse2de_jour", -1); return SEANCES[j] && SEANCES[j].porters.length ? SEANCES[j].id : "cycle"; })(), n: 0};
+function porterCompact(p){
+  const n = NIVEAUX_P[p.niv], ou = SEANCES.filter(s => s.porters.includes(p.id)).map(s => s.id).join(", ");
+  const voir = (VOIR_FILM[p.id] ? [["Film « " + VOIR_FILM[p.id] + " » (diaporama de Rouen)", VOIR.boguta[1]]] : []).concat(SRC_P[p.id] || [], p.src === "normandie" ? [VOIR.normandie] : []);
+  return `<article class="pcard pc2" style="--c:${n.c}"><h4><span>${p.id} · ${esc(p.nom)}</span></h4><div class="kino">${svgKino(p.id)}</div>
+  <p class="meta"><span class="pill">${p.nb} élèves</span><span class="pill" style="color:${n.c};font-weight:700">Niveau ${p.niv}</span>${ou ? `<span class="pill">${ou}</span>` : ""}</p>
+  <p class="secu">⚠ ${esc(p.secu)}</p>
+  <details class="det" data-cle="porter|${p.id}" ${OUVERTS["porter|" + p.id] ? "open" : ""}><summary>Comment faire</summary><dl><dt>Entrée</dt><dd>${esc(p.entree)}</dd><dt>Porté</dt><dd>${esc(p.porte)}</dd><dt>Sortie</dt><dd>${esc(p.sortie)}</dd><dt>Variante</dt><dd>${esc(p.dyn)}</dd><dt>Effet</dt><dd>${p.lev.map(l => esc(LEVIERS.find(x => x.id === l).nom)).join(", ")}</dd></dl>${voir.length ? `<p class="small"><b>Source :</b> ${voir.map(v => `<a href="${esc(v[1])}" target="_blank" rel="noopener">${esc(v[0])}</a>`).join(" · ")}</p>` : ""}</details></article>`;
+}
+VIEWS.porters = () => {
+  const ids = [...new Set(SEANCES.flatMap(s => s.porters))], S = SEANCES.find(s => s.id === filP.s);
+  const ok = p => !filP.n || p.niv === filP.n, G = L => `<div class="pcards">${L.map(porterCompact).join("")}</div>`;
+  const vus = (S ? S.porters : ids.slice().sort((a, b) => a.slice(1) - b.slice(1))).map(porterById).filter(ok);
+  const chip = (v, l, on, k) => `<button type="button" class="chip ${on ? "on" : ""}" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
+  const plus = PORTERS.filter(p => !p.test && !ids.includes(p.id) && ok(p)), test = PORTERS.filter(p => p.test && ok(p));
+  const bloc = (t, L, x) => L.length ? `<details class="sec" data-cle="porters|${t}" ${OUVERTS["porters|" + t] ? "open" : ""}><summary>${t} (${L.length})</summary>${x || ""}${G(L)}</details>` : "";
+  return `<h2>Portés</h2>
+  <p class="crit3"><b>Sécurité</b> personne n’a mal, dos droit, réception amortie · <b>Élévation</b> le voltigeur s’allège ou décolle · <b>Fluidité</b> ni à-coup ni blocage</p>
+  <div class="chips">${chip("cycle", "Tout le cycle", !S, "ps")}${SEANCES.filter(s => s.porters.length).map(s => chip(s.id, s.id, S === s, "ps")).join("")}<i></i>${[1, 2, 3].map(n => chip(n, "Niveau " + n, filP.n === n, "pn")).join("")}</div>
+  <p class="small"><span style="color:#0e7490;font-weight:700">● porteur</span> · <span style="color:#a21caf;font-weight:700">● voltigeur</span> · <span style="color:#64748b;font-weight:700">● pareur</span></p>
+  ${vus.length ? G(vus) : `<p class="note">Aucun porté de ce niveau dans cette séance.</p>`}
+  ${bloc("Pour varier : autres portés", plus)}
+  ${bloc("À tester par le professeur", test, `<p class="warnbox">Portés sans source vérifiée, hors des séances. À essayer entre collègues, sur tapis et avec un pareur, avant de les proposer aux élèves.</p>`)}
+  <details class="sec" data-cle="porters|planches"><summary>Planches illustrées et répertoire à imprimer</summary><div class="actions"><button class="btn ghost" type="button" data-print="porters">Imprimer le répertoire</button><a class="btn ghost" href="${PDF("porters")}">PDF du répertoire</a></div><div class="pcards">${["figures-a-deux-1","figures-a-deux-2","elements-dyn-1"].map(imgHTML).join("")}</div></details>`;
 };
 const RISQ = {"":["Sans renversement",""],atr:["Passage à l’ATR : avec aide au début","st-jour"],rot:["Rotation arrière : réservé","st-eval"]};
 function figdynCarte(f, print){
@@ -326,15 +372,15 @@ VIEWS.procedes = () => {
   h += `<h3>Les composantes du mouvement</h3><table class="tab scroll"><tr><th>Espace</th><td>Niveaux (sol, moyen, haut), directions, trajets, orientation par rapport au public, proche / loin.</td></tr><tr><th>Temps</th><td>Vitesse, accélération, ralenti, arrêt, rythme, rapport à la musique (sur le temps, à contretemps).</td></tr><tr><th>Énergie</th><td>Lourd / léger, continu / saccadé, tonique / relâché.</td></tr><tr><th>Relation</th><td>Avec les partenaires (contact, regard, porter, unisson, décalage) et avec le public.</td></tr></table>`;
   return h;
 };
-VIEWS.leviers = () => `<h2>Les focales : l’effet sur le spectateur</h2><p>Une focale, c’est ce que le groupe veut faire ressentir au public. Le même porter peut servir les quatre : on change l’énergie, la vitesse et le regard, pas la figure.</p>
+VIEWS.leviers = () => `<h2>Effets sur le public (les focales)</h2><p>Une focale, c’est ce que le groupe veut faire ressentir au public. Le même porter peut servir les quatre : on change l’énergie, la vitesse et le regard, pas la figure.</p>
   <div class="lvgrid">${LEVIERS.map(l => `<article class="lv" style="--c:${l.c}"><h3>${esc(l.nom)}</h3><p>${esc(l.but)}</p><ul>${l.moyens.map(m => `<li>${esc(m)}</li>`).join("")}</ul><p class="small"><b>Porters qui le servent :</b> ${l.porters.map(id => `${id} ${esc(porterById(id).nom)}`).join(", ")}</p><p class="small muted"><b>Piège.</b> ${esc(l.piege)}</p></article>`).join("")}</div>
-  <p class="warnbox"><b>Danger = illusion.</b> Ce que le public croit dangereux doit être facile pour le groupe : chute rattrapée de 20 à 45°, porteur placé avant, réussite à 100 % à l’entraînement. Un groupe qui ne le maîtrise pas choisit un autre focale.</p>`;
+  <p class="warnbox"><b>Danger = illusion.</b> Ce que le public croit dangereux doit être facile pour le groupe : chute rattrapée de 20 à 45°, porteur placé avant, réussite à 100 % à l’entraînement. Un groupe qui ne le maîtrise pas choisit une autre focale.</p>`;
 
 /* ---------- Tirage au sort ---------- */
 const TK = "danse2de_tirages";
 function tirState(){ const s = LS.get(TK, null); if(s && s.classes) return s; return {cur:"Classe 1", nb:8, classes:{"Classe 1":{}}}; }
 function tirSave(s){ LS.set(TK, s); }
-const ETAPES = [["theme","Thème","S2"],["procede","Procédé imposé","S4"],["levier","Focale dominante","S4"],["espace","Contrainte d’espace","S5"],["porter","Porter imposé","S5"],["temps","Contrainte de temps","facultatif"]];
+const ETAPES = [["theme","Thème","S2"],["procede","Procédé imposé","S4"],["levier","Effet dominant (focale)","S4"],["espace","Contrainte d’espace","S5"],["porter","Porter imposé","S5"],["temps","Contrainte de temps","facultatif"]];
 const listeDe = k => k === "theme" ? THEMES.map(t => t.t) : CONTRAINTES[k].l;
 function tirer(cl, g, k){
   const L = listeDe(k), pris = Object.values(cl).map(x => x && x[k]).filter(v => v != null);
@@ -351,22 +397,26 @@ function pistesHTML(i, court){ const T = THEMES[i]; if(!T || !T.v) return "";
   return court ? `<br><span class="small"><b>Pistes :</b> ${T.v.map(esc).join(", ")} · ${por}</span>`
     : `<div class="small" style="margin-top:4px"><b>Verbes :</b> ${T.v.map(esc).join(", ")} · <b>Porters :</b> ${por}<br><b>Début :</b> ${esc(T.deb)} · <b>Fin :</b> ${esc(T.fin)}<br><i>Des pistes : gardez au moins un verbe, inventez votre image de fin.</i></div>`; }
 function valeur(k, i){ if(i == null) return ""; return k === "theme" ? THEMES[i].t : CONTRAINTES[k].l[i]; }
+let tirEt = (() => { const j = seaH ? +seaH - 1 : LS.get("danse2de_jour", -1); return j === 3 ? "S4" : j === 4 ? "S5" : j > 4 ? "tout" : "S2"; })();
 VIEWS.tirage = () => {
+  const ET = ETAPES.filter(e => tirEt === "tout" || e[2] === tirEt);
   const s = tirState(), cl = s.classes[s.cur] || (s.classes[s.cur] = {});
   const G = Array.from({length: s.nb}, (_, i) => "G" + (i + 1));
   const big = dernier && cl[dernier] ? `<div class="tir-big">${ETAPES.filter(e => cl[dernier][e[0]] != null).map(e => `<div><small>${dernier}${cl[dernier].nom ? " · " + esc(cl[dernier].nom) : ""} · ${e[1]}</small><b>${esc(valeur(e[0], cl[dernier][e[0]]))}</b>${e[0] === "theme" ? `<i>${esc(THEMES[cl[dernier].theme].arg)}</i>${pistesHTML(cl[dernier].theme)}` : ""}</div>`).join("")}</div>` : "";
   const ligne = g => { const x = cl[g] || {};
-    return `<tr><th><input aria-label="Nom du groupe ${g}" data-gnom="${g}" value="${esc(x.nom || "")}" placeholder="${g}" style="width:110px"></th>${ETAPES.map(e => x[e[0]] == null
+    return `<tr><th><input aria-label="Nom du groupe ${g}" data-gnom="${g}" value="${esc(x.nom || "")}" placeholder="${g}" style="width:110px"></th>${ET.map(e => x[e[0]] == null
       ? `<td class="vide"><button class="btn mini ghost" type="button" data-tire="${g}|${e[0]}">Tirer</button></td>`
       : `<td>${esc(valeur(e[0], x[e[0]]))}${e[0] === "theme" ? `<br><span class="small muted">${esc(THEMES[x.theme].arg)} (focale suggérée : ${esc(LEVIERS.find(l => l.id === THEMES[x.theme].lev).nom)})</span>${pistesHTML(x.theme, true)}` : ""} <button class="rel noprint" type="button" title="Joker : relancer (une fois par groupe)" data-joker="${g}|${e[0]}" ${x.joker ? "disabled" : ""}>↻</button></td>`).join("")}<td>${x.joker ? "utilisé" : "disponible"}</td></tr>`; };
   return `<h2>Tirage au sort</h2>
-  <p>Fin de S2 : thème (les groupes y réfléchissent jusqu’à la S3 et choisissent les porters qui le racontent). S4 : procédé imposé tiré au sort, et focale dominante, celle qui sert le thème (↻ pour en changer). S5 : contrainte d’espace et porter imposé ; la contrainte de temps est facultative, pour les groupes en avance. S6 : plus aucun tirage. Deux groupes d’une même classe n’ont pas le même thème tant que la liste le permet. Un joker par groupe pour tout le cycle (↻). Les tirages restent sur cet appareil.</p>
+  <div class="chips">${[["S2","S2 · Thème"],["S4","S4 · Procédé et effet"],["S5","S5 · Espace et porté"],["tout","Tout voir"]].map(x => `<button type="button" class="chip ${tirEt === x[0] ? "on" : ""}" data-te="${x[0]}" aria-pressed="${tirEt === x[0]}">${x[1]}</button>`).join("")}</div>
   <div class="form noprint"><label>Classe <select id="tir-cl">${Object.keys(s.classes).map(c => `<option ${c === s.cur ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
   <button class="btn ghost mini" type="button" id="tir-add">Nouvelle classe</button><button class="btn ghost mini" type="button" id="tir-ren">Renommer</button>
   <label>Nombre de groupes <select id="tir-nb">${[5,6,7,8,9,10].map(n => `<option ${n === s.nb ? "selected" : ""}>${n}</option>`).join("")}</select></label></div>
-  <div class="actions noprint">${["S2","S4","S5"].map(e => `<button class="btn" type="button" data-tous="${e}">Tirer ${e === "S2" ? "le thème (S2)" : e} pour tous les groupes</button>`).join("")}<button class="btn ghost" type="button" data-print="tirages">Imprimer les contrats</button><button class="btn ghost" type="button" id="tir-raz">Effacer cette classe</button></div>
+  <div class="actions noprint">${(tirEt === "tout" ? ["S2","S4","S5"] : [tirEt]).map(e => `<button class="btn" type="button" data-tous="${e}">🎲 Tirer ${e === "S2" ? "le thème" : e === "S4" ? "le procédé et l’effet" : "l’espace et le porté"} pour tous les groupes</button>`).join("")}</div>
   ${big}
-  <table class="tab scroll tirtab"><tr><th>Groupe</th>${ETAPES.map(e => `<th>${e[1]} <span class="small muted">${e[2]}</span></th>`).join("")}<th>Joker</th></tr>${G.map(ligne).join("")}</table>`;
+  <table class="tab scroll tirtab"><tr><th>Groupe</th>${ET.map(e => `<th>${e[1]} <span class="small muted">${e[2]}</span></th>`).join("")}<th>Joker</th></tr>${G.map(ligne).join("")}</table>
+  <div class="actions noprint"><button class="btn ghost" type="button" data-print="tirages">Imprimer les contrats</button><button class="btn ghost" type="button" id="tir-raz">Effacer cette classe</button></div>
+  <details class="sec" data-cle="tirage|regles"><summary>Les règles du tirage</summary><p>Fin de S2 : thème (les groupes y réfléchissent jusqu’à la S3 et choisissent les porters qui le racontent). S4 : procédé imposé tiré au sort, et focale dominante, celle qui sert le thème (↻ pour en changer). S5 : contrainte d’espace et porter imposé ; la contrainte de temps est facultative, pour les groupes en avance. S6 : plus aucun tirage. Deux groupes d’une même classe n’ont pas le même thème tant que la liste le permet. Un joker par groupe pour tout le cycle (↻). Les tirages restent sur cet appareil.</p></details>`;
 };
 function contratHTML(g, x, cl){
   const v = k => x && x[k] != null ? esc(valeur(k, x[k])) : "……………………………";
@@ -420,10 +470,10 @@ function secuHTML(){
 }
 VIEWS.securite = () => `<h2>Sécurité</h2><p>À afficher et à lire en S1, à rappeler à chaque installation. Les règles sont celles de l’acrosport (piliers, porter en 4 temps, parade), appliquées à des porters en mouvement.</p>
   <div class="actions noprint"><button class="btn ghost" type="button" data-print="securite">Imprimer</button><a class="btn ghost" href="${PDF("securite")}">PDF</a></div>${secuHTML()}`;
-VIEWS.banque = () => `<h2>Banque de situations</h2><p>Quatre situations par catégorie, pour remplacer un exercice qui ne marche pas ou relancer un groupe. N1 = facile, N3 = exigeant.</p>
+VIEWS.banque = () => `<h2>Situations de rechange</h2><p>Quatre situations par catégorie, pour remplacer un exercice qui ne marche pas ou relancer un groupe. N1 = facile, N3 = exigeant.</p>
   <div class="actions noprint"><button class="btn ghost" type="button" data-print="banque">Imprimer la banque</button><a class="btn ghost" href="${PDF("banque")}">PDF</a></div>
   ${BANQUE.map(c => `<h3>${esc(c.cat)}</h3><div class="agrid">${c.items.map(it => `<article class="acard"><div class="acard-h"><b>${esc(it.t)}</b><span class="pill">${it.niv}</span></div><p>${esc(it.txt)}</p><p class="small muted">${esc(it.rem)}</p></article>`).join("")}</div>`).join("")}`;
-VIEWS.diff = () => `<h2>Différenciation</h2>${DIFF.map(d => `<div class="card"><h3 style="margin-top:0">${esc(d.cas)}</h3><ul>${d.reponse.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>`).join("")}`;
+VIEWS.diff = () => `<h2>Adapter au groupe</h2>${DIFF.map(d => `<div class="card"><h3 style="margin-top:0">${esc(d.cas)}</h3><ul>${d.reponse.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>`).join("")}`;
 function evalHTML(){
   return `<p><b>Organisation.</b> ${esc(EVAL.regle)}</p>
   <h3>AFL1 · S’engager pour composer et interpréter une chorégraphie collective (12 pts)</h3>
@@ -492,20 +542,55 @@ VIEWS.sources = () => `<h2>Repères et sources</h2>
   <table class="tab scroll"><tr><th>Document</th><th>Ce qu’on en a retenu</th></tr>${SOURCES.map(s => `<tr><td>${s[2] ? `<a href="${esc(s[2])}">${esc(s[0])}</a>` : esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("")}</table>
   <h3>Repères de spécialiste</h3><ul><li>Un porter de danse se juge sur sa liaison (entrée et sortie), pas sur sa hauteur. Le contact improvisation (point de contact qui roule, poids partagé) est la meilleure porte d’entrée pour des débutants.</li><li>En Seconde, viser 1 min 30 à 2 min : au-delà, la mémoire et la qualité baissent.</li><li>Le procédé imposé par tirage oblige à composer ; la focale choisie oblige à interpréter. Les deux ensemble évitent la « suite de figures ».</li><li>La musique se choisit tôt (validée en S3) : changer de musique en S6 fait perdre une séance.</li></ul>`;
 
-const TABS = [["accueil","Accueil"],["seances","Séances"],["porters","Porters"],["figdyn","Figures dynamiques"],["procedes","Procédés"],["leviers","Focales"],["tirage","Tirage au sort"],["cartes","Cartes de création"],["parametres","Paramètres"],["oeuvres","Œuvres"],["miroir","Miroir vidéo"],["passages","Passages"],["echauff","Échauffements"],["securite","Sécurité"],["banque","Banque"],["diff","Différenciation"],["eval","Évaluation"],["notation","Notes"],["sources","Sources"]];
+/* 23/12/2026 : 5 entrées au lieu de 19 onglets. Les identifiants des vues n'ont pas changé (liens de l'écran de cours). */
+const MENU = [
+  ["Séances", [["seances","Les 8 séances"],["echauff","Échauffements"],["banque","Situations de rechange"],["diff","Adapter au groupe"]]],
+  ["Portés", [["porters","Portés du cycle"]]],
+  ["Créer", [["tirage","Tirage au sort"],["procedes","Procédés"],["leviers","Effets sur le public"],["cartes","Cartes à piocher"],["parametres","Transformer un geste"],["oeuvres","Partir d’une œuvre"]]],
+  ["Évaluer", [["eval","Grille sur 20"],["notation","Saisir les notes"],["passages","Organiser les passages"],["miroir","Miroir vidéo"]]],
+  ["Préparer", [["accueil","Vue d’ensemble et PDF"],["securite","Sécurité"],["figdyn","Figures d’acrosport"],["sources","Sources"]]]
+];
+const TABS = MENU.flatMap(m => m[1]);
 const tabH = (location.hash.match(/^#tab-(\w+)/) || [])[1];
-let curTab = (tabH && TABS.some(t => t[0] === tabH)) ? tabH : LS.get("danse2de_tab", "accueil");
+let curTab = (tabH && TABS.some(t => t[0] === tabH)) ? tabH : LS.get("danse2de_menu", "seances");
+/* ---------- Repli des pages longues (à l'écran seulement, l'impression reste complète) ---------- */
+const OUVERTS = {};
+function plierEn(titre, noeuds, cle, ouvert, cls){
+  const d = document.createElement("details"); d.className = cls; d.dataset.cle = cle;
+  d.open = cle in OUVERTS ? OUVERTS[cle] : ouvert;
+  const s = document.createElement("summary"); if(typeof titre === "string") s.textContent = titre; else s.append(titre);
+  noeuds[0].before(d); d.append(s, ...noeuds); return d;
+}
+function plierSections(tab, premier){ let n = 0;
+  [...$("#main").children].filter(e => e.tagName === "H3").forEach(h => { const L = []; let x = h.nextElementSibling;
+    while(x && !/^H[23]$/.test(x.tagName)){ L.push(x); x = x.nextElementSibling; }
+    if(!L.length) return; const c = tab + "|" + h.textContent; h.after(document.createComment("")); const d = plierEn(h.textContent, L, c, premier && n === 0, "sec"); if(h.style.color) d.querySelector("summary").style.color = h.style.color; h.remove(); n++; }); }
+function plierCartes(tab, sel, garde){ $("#main").querySelectorAll(sel).forEach(a => { const L = [...a.children].slice(garde); if(L.length) plierEn("Détails", L, tab + "|" + a.firstElementChild.textContent, false, "det"); }); }
+function plierFiches(){ $("#main").querySelectorAll(".fiche").forEach((a, k) => { const h = a.querySelector("header"), L = [...a.children].filter(x => x !== h); plierEn(h, L, "fiche|" + curSeance + "|" + k, false, "fic"); }); }
+const PLIER = {
+  seances:() => plierFiches(), echauff:() => plierSections("echauff", true), banque:() => plierSections("banque", true),
+  procedes:() => { plierCartes("procedes", ".proc:has(.dz), .proc p + p + p", 2); plierSections("procedes", true); },
+  figdyn:() => { plierCartes("figdyn", ".card.fd", 1); plierSections("figdyn", true); },
+  oeuvres:() => plierSections("oeuvres", false), sources:() => plierSections("sources", false)
+};
+document.addEventListener("toggle", e => { const d = e.target; if(d.dataset && d.dataset.cle) OUVERTS[d.dataset.cle] = d.open; }, true);
 function render(){
-  $("#nav").innerHTML = TABS.map(t => `<button type="button" class="${t[0] === curTab ? "on" : ""}" data-tab="${t[0]}">${t[1]}</button>`).join("");
-  $("#main").innerHTML = (VIEWS[curTab] || VIEWS.accueil)();
+  if(!TABS.some(t => t[0] === curTab)) curTab = "seances";
+  const m = MENU.find(m => m[1].some(t => t[0] === curTab));
+  $("#nav").innerHTML = `<div class="n1">${MENU.map(x => `<button type="button" class="${x === m ? "on" : ""}" data-tab="${x[1][0][0]}">${x[0]}</button>`).join("")}</div>` + (m[1].length > 1 ? `<div class="n2">${m[1].map(t => `<button type="button" class="${t[0] === curTab ? "on" : ""}" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>` : "");
+  $("#main").innerHTML = VIEWS[curTab]();
+  if(PLIER[curTab]) PLIER[curTab]();
 }
 
 /* ---------- Événements ---------- */
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
-  if(b.dataset.tab){ curTab = b.dataset.tab; LS.set("danse2de_tab", curTab); render(); window.scrollTo(0, 0); return; }
-  if(b.dataset.openS !== undefined){ curSeance = +b.dataset.openS; curTab = "seances"; LS.set("danse2de_tab", curTab); render(); window.scrollTo(0, 0); return; }
+  if(b.dataset.tab){ curTab = b.dataset.tab; LS.set("danse2de_menu", curTab); render(); window.scrollTo(0, 0); return; }
+  if(b.dataset.openS !== undefined){ curSeance = +b.dataset.openS; curTab = "seances"; LS.set("danse2de_menu", curTab); render(); window.scrollTo(0, 0); return; }
   if(b.dataset.s !== undefined){ curSeance = +b.dataset.s; render(); return; }
+  if(b.dataset.ps !== undefined){ filP.s = b.dataset.ps; render(); return; }
+  if(b.dataset.pn !== undefined){ filP.n = +b.dataset.pn === filP.n ? 0 : +b.dataset.pn; render(); return; }
+  if(b.dataset.te){ tirEt = b.dataset.te; render(); return; }
   if(b.dataset.today !== undefined){ LS.set("danse2de_jour", +b.dataset.today); render(); return; }
   if(b.dataset.print){ doPrint(b.dataset.print); return; }
   if(b.classList.contains("tlb")){ startTimer(+b.dataset.min, b.dataset.lab); return; }
@@ -558,7 +643,7 @@ function printContent(kind){
       <h3>Évaluation</h3><p>${esc(EVAL.regle)}</p></section>`;
     return som + SEANCES.map((S, i) => seanceHTML(i, true)).join("");
   }
-  if(kind === "porters") return `<section>${VIEWS.porters()}</section>`;
+  if(kind === "porters") return `<section>${portersImprime()}</section>`;
   if(kind === "procedes") return `<section>${VIEWS.procedes()}</section>`;
   if(kind === "figdyn") return `<section>${figdynHTML(true)}</section>`;
   if(kind === "projet") return `<div class="pg"><h2>Fiche projet du groupe</h2><p class="small">Thème : ………………… · Procédé imposé : ………………… · Focale : ………………… · Espace : ………………… · Porter : ………………… · Temps : …………………</p>${projetCorps()}</div>`;
